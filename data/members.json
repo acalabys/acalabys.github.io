@@ -49,20 +49,16 @@
     {
       "name": "Myeongjin Kim",
       "role": "M.S. Candidate",
-      "bio": "• Topic: \nLLM acceleration, SW-HW Co-design",
       "email": "kimj@khu.ac.kr",
       "photo": "assets/img/members/mjkim.jpg",
       "links": [],
-      "about": "Research Interests",
       "homepage": "https://example.com/",
       "github": "https://github.com/",
       "linkedin": "https://www.linkedin.com/",
       "scholar": "https://scholar.google.com/",
       "aliases": ["[TEST] M. Kim"],
-      "education": [
-        { "desc": "M.S., School of Electrical and Electronic Engineering,", "period": "Mar 2025 – Present" },
-        { "desc": "B.S., Department of Electronic Engineering,", "period": "Mar 2019 – Feb 2025" }
-      ]
+      "interests": ["LLM acceleration", "SW-HW Co-design", "Quantization"],
+      "cardInterests": ["LLM acceleration", "Quantization"]
     },
     {
       "name": "Bugun Hwang",
