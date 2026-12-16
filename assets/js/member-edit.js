@@ -80,24 +80,30 @@
     root.innerHTML = "";
     groups.forEach(([title, list]) => {
       if (!list.length) return;
-      root.appendChild(el("h2", "me-group", safeText(title)));
+      const alumni = title === "Alumni";
+      const box = alumni ? el("details", "me-fold") : root;
+      if (alumni) root.appendChild(box);
+      box.appendChild(el(alumni ? "summary" : "h2", alumni ? "" : "me-group", safeText(title)));
       const grid = el("div", "me-picker");
       list.forEach((m) => {
         const b = el("button", "me-pick");
         b.type = "button";
-        b.innerHTML = `${m.photo ? `<img src="${safeText(m.photo)}" alt="" loading="lazy" decoding="async">` : `<span class="avatar"></span>`}
+        b.innerHTML = `${alumni ? "" : m.photo ? `<img src="${safeText(m.photo)}" alt="" loading="lazy" decoding="async">` : `<span class="avatar"></span>`}
           <span><strong>${safeText(m.name)}</strong><br><span class="muted small">${safeText(m.role || "")}</span></span>`;
         b.addEventListener("click", () => { location.hash = memberSlug(m); });
         grid.appendChild(b);
       });
-      root.appendChild(grid);
+      box.appendChild(grid);
     });
   }
 
-  function renderEditor(m, pubs, endpoint) {
+  function renderEditor(m, pubs, endpoint, alumni) {
     const id = memberSlug(m);
-    const original = toDraft(m, memberInterests(m));
-    let draft = store.get(id) || toDraft(m, memberInterests(m));
+    // 졸업생의 bio는 연구 분야가 아니라 졸업 연도라서 건드리지 않는다
+    const current = () => toDraft(m, alumni ? "" : memberInterests(m));
+    const original = current();
+    let draft = store.get(id) || current();
+    if (alumni) draft.interests = "";
     let preview = false;
     let sending = false;
     const back = () => { location.hash = ""; };
@@ -118,7 +124,7 @@
 
     const resetBtn = button("처음 내용으로", "", () => {
       if (!window.confirm("작성한 내용을 지우고 지금 홈페이지에 있는 내용으로 되돌릴까요?")) return;
-      draft = toDraft(m, memberInterests(m));
+      draft = current();
       store.del(id);
       draw();
       setStatus("");
@@ -143,12 +149,13 @@
 
     function drawPreview() {
       const { profile } = toProfile(draft);
-      return buildMemberDetail({ ...m, ...profile, topic: profile.interests, bio: "" }, pubs, back);
+      return buildMemberDetail({ ...m, ...profile, ...(alumni ? {} : { topic: profile.interests, bio: "" }) }, pubs, back);
     }
 
     function drawForm() {
       // 이름/사진/직함/논문 목록은 홈페이지 카드를 그대로 쓰고, 나머지는 입력칸으로 채운다
       const card = buildMemberDetail({ name: m.name, role: m.role, photo: m.photo, aliases: m.aliases }, pubs, back);
+      if (alumni) { card.querySelector(".member-detail-photo").remove(); card.classList.add("me-nophoto"); }
       const body = card.querySelector(".member-detail-body");
       const pubSec = body.querySelector(".member-detail-section");
       const add = (node) => body.insertBefore(node, pubSec);
@@ -197,7 +204,7 @@
         field("input", draft.interests, "예: LLM acceleration, SW-HW Co-design", MAX.interests, "Research Interests", (v) => { draft.interests = v; changed(); }),
         el("p", "me-note", "Students 목록의 카드에 보이는 한 줄입니다.")
       );
-      add(interests);
+      if (!alumni) add(interests);
 
       const intro = section("Introduction");
       const about = field("textarea", draft.about, "자기소개를 적어 주세요. 줄바꿈은 그대로 보입니다.", MAX.about, "Introduction", (v) => { draft.about = v; grow(about); changed(); });
@@ -297,7 +304,7 @@
       const id = decodeURIComponent(location.hash.slice(1));
       const m = id && all.find((x) => memberSlug(x) === id);
       lead.textContent = m ? "칸을 눌러 바로 고치고, 아래에서 미리 본 뒤 제출하세요." : leadText;
-      if (m) renderEditor(m, pubs, config.endpoint || ""); else renderPicker(groups);
+      if (m) renderEditor(m, pubs, config.endpoint || "", (members.alumni || []).includes(m)); else renderPicker(groups);
       window.scrollTo(0, 0);
     };
     window.addEventListener("hashchange", route);

@@ -44,8 +44,8 @@ def email(v):
     return v if re.fullmatch(r"[^\s@<>\"']+@[^\s@<>\"']+\.[^\s@<>\"']+", v) else ""
 
 
-def merge(member, p):
-    """허용된 항목만 바꾼 새 멤버 정보. 비운 항목은 지운다."""
+def merge(member, p, alumni=False):
+    """허용된 항목만 바꾼 새 멤버 정보. 비운 항목은 지운다. 졸업생의 bio(졸업 연도)는 그대로 둔다."""
     edu = [{"desc": line(r.get("desc"), 200), "period": line(r.get("period"), 60)} for r in (p.get("education") or [])[:10] if isinstance(r, dict)]
     edu = [r if r["period"] else {"desc": r["desc"]} for r in edu if r["desc"]]
     interests = line(p.get("interests"), 200)
@@ -53,7 +53,10 @@ def merge(member, p):
     new.update({k: web_link(p.get(k)) for k in LINKS})
     new["education"] = edu
     out = dict(member)
-    out.pop("topic", None)
+    if alumni:
+        del new["bio"]
+    else:
+        out.pop("topic", None)
     for k, v in new.items():
         if v:
             out[k] = v
@@ -106,6 +109,7 @@ def main(files):
     raw = raw.replace("\r\n", "\n")
     data = json.loads(raw)
     people = {slug(m): m for m in data.get("students", []) + data.get("alumni", [])}
+    alumni = {slug(m) for m in data.get("alumni", [])}
     applied = json.loads(APPLIED.read_text(encoding="utf-8")) if APPLIED.exists() else {}
     changed = []
     for item in load(files):
@@ -117,7 +121,7 @@ def main(files):
         if applied.get(who) == mark:
             continue
         applied[who] = mark
-        new = merge(people[who], profile)
+        new = merge(people[who], profile, who in alumni)
         if new != people[who]:
             raw = replace_member(raw, people[who]["name"], new)
         changed.append(people[who]["name"])

@@ -1,4 +1,5 @@
 /* 멤버 프로필 편집 페이지 (edit.html). 카드 모양은 refinement.css의 .member-detail을 그대로 쓴다 */
+.nav .theme-toggle { margin-left: auto; } /* 이 페이지는 상단 메뉴가 없다 */
 .me-lead { margin: 8px 0 0; color: var(--muted); }
 .me-group { margin: 28px 0 12px; font-size: 1rem; font-weight: 600; }
 .me-picker { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }
@@ -6,6 +7,13 @@
 .me-pick:hover, .me-pick:focus-visible { border-color: var(--blue); outline: none; }
 .me-pick img, .me-pick .avatar { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 5px; }
 .me-pick strong { font-size: .9375rem; font-weight: 600; }
+
+/* 졸업생: 접어 두고, 펼치면 사진 없이 이름만 */
+.me-fold { margin-top: 28px; border-top: 1px solid var(--line); }
+.me-fold summary { padding: 14px 4px; font-size: 1rem; font-weight: 600; cursor: pointer; }
+.me-fold summary:hover { color: var(--blue); }
+.me-fold summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.member-detail.me-nophoto { grid-template-columns: minmax(0, 1fr); }
 
 /* 입력칸: 평소엔 글처럼 보이고, 올리거나 누르면 칸이 드러난다 */
 .me-field { display: block; width: 100%; box-sizing: border-box; padding: 7px 10px; border: 1px dashed var(--line); border-radius: 6px; background: transparent; color: var(--text); font: inherit; line-height: 1.7; transition: border-color .15s ease, background .15s ease; }
