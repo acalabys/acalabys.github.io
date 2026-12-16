@@ -11,7 +11,7 @@
  */
 const SHEET = '제출';
 const LINKS = ['homepage', 'github', 'linkedin', 'scholar', 'email'];
-const HEAD = ['승인', '제출 시각', '이름', '연구 분야', '소개', '학력 (한 줄에 하나, 내용 | 기간)'].concat(LINKS, ['id']);
+const HEAD = ['승인', '제출 시각', '이름', '연구 분야 (* = 목록에 표시)', '소개', '학력 (한 줄에 하나, 내용 | 기간)'].concat(LINKS, ['id']);
 
 function onOpen() {
   SpreadsheetApp.getUi().createMenu('홈페이지').addItem('처음 설정', 'setup').addItem('연구실 코드 바꾸기', 'changeCode').addToUi();

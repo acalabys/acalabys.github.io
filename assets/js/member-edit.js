@@ -9,7 +9,7 @@
     scholar: "https://scholar.google.com/citations?user=...",
     email: "name@yonsei.ac.kr"
   };
-  const MAX = { about: 3000, interests: 200, desc: 200, period: 60, link: 300, education: 10 };
+  const MAX = { about: 3000, interest: 80, interests: 8, picks: 2, interestsText: 200, desc: 200, period: 60, link: 300, education: 10 };
 
   // "github.com/abc"처럼 앞부분을 빼고 적어도 주소로 만들어 준다. 주소가 아니면 null
   function cleanLink(key, value) {
@@ -24,20 +24,30 @@
   }
 
   // 현재 members.json 내용 → 편집용 초안
-  function toDraft(m, interests) {
-    const d = { interests: interests || "", about: m.about || "", education: (m.education || []).map((e) => ({ desc: e.desc || "", period: e.period || "" })) };
+  function toDraft(m, interests, picked) {
+    const d = { interests: interests.map((text) => ({ text, card: picked.includes(text) })), about: m.about || "", education: (m.education || []).map((e) => ({ desc: e.desc || "", period: e.period || "" })) };
     Object.keys(LINKS).forEach((k) => { d[k] = m[k] || ""; });
     return d;
   }
 
+  // 연구 분야는 시트에서 읽기 쉽게 한 줄로 보낸다: "*LLM acceleration; *RAG; KV cache" (* = 목록 카드에 표시)
+  const packInterests = (p) => p.interests.map((x) => (p.cardInterests.includes(x) ? "*" : "") + x).join("; ");
+
   // 초안 → 제출할 내용. 잘못된 칸은 errors에 담는다
-  function toProfile(d) {
+  function toProfile(d, alumni) {
     const errors = [];
+    const rows = alumni ? [] : d.interests.map((r) => ({ text: r.text.replace(/[;|]/g, ",").replace(/^[*\s]+/, "").replace(/\s+/g, " ").trim(), card: r.card })).filter((r) => r.text);
     const p = {
-      interests: String(d.interests || "").trim().slice(0, MAX.interests),
+      interests: [...new Set(rows.map((r) => r.text))],
+      cardInterests: [...new Set(rows.filter((r) => r.card).map((r) => r.text))].slice(0, MAX.picks),
       about: String(d.about || "").trim().slice(0, MAX.about),
       education: (d.education || []).map((e) => ({ desc: String(e.desc || "").trim(), period: String(e.period || "").trim() })).filter((e) => e.desc || e.period)
     };
+    if (!alumni) {
+      if (!p.interests.length) errors.push("interestsEmpty");
+      else if (!p.cardInterests.length) errors.push("interestsPick");
+      else if (packInterests(p).length > MAX.interestsText) errors.push("interestsLong");
+    }
     if (p.education.some((e) => !e.desc)) errors.push("education");
     Object.keys(LINKS).forEach((k) => {
       const v = cleanLink(k, d[k]);
@@ -47,7 +57,7 @@
     return { profile: p, errors };
   }
 
-  if (typeof module !== "undefined") module.exports = { cleanLink, toDraft, toProfile };
+  if (typeof module !== "undefined") module.exports = { cleanLink, toDraft, toProfile, packInterests };
   if (typeof document === "undefined") return;
   const root = document.getElementById("memberEdit");
   if (!root) return;
@@ -100,10 +110,11 @@
   function renderEditor(m, pubs, endpoint, alumni) {
     const id = memberSlug(m);
     // 졸업생의 bio는 연구 분야가 아니라 졸업 연도라서 건드리지 않는다
-    const current = () => toDraft(m, alumni ? "" : memberInterests(m));
+    const current = () => toDraft(m, alumni ? [] : memberInterests(m), memberCardInterests(m));
     const original = current();
     let draft = store.get(id) || current();
-    if (alumni) draft.interests = "";
+    // 예전 화면에서 저장된 초안은 연구 분야가 한 줄 글자였다
+    if (!Array.isArray(draft.interests)) draft.interests = alumni ? [] : String(draft.interests || "").split(",").map((x) => x.trim()).filter(Boolean).map((text, i) => ({ text, card: i < MAX.picks }));
     let preview = false;
     let sending = false;
     const back = () => { location.hash = ""; };
@@ -148,8 +159,8 @@
     const grow = (t) => { t.style.height = "auto"; t.style.height = `${t.scrollHeight + 2}px`; };
 
     function drawPreview() {
-      const { profile } = toProfile(draft);
-      return buildMemberDetail({ ...m, ...profile, ...(alumni ? {} : { topic: profile.interests, bio: "" }) }, pubs, back);
+      const { profile } = toProfile(draft, alumni);
+      return buildMemberDetail({ ...m, ...profile }, pubs, back);
     }
 
     function drawForm() {
@@ -200,15 +211,44 @@
       add(el("p", "me-note", "아이콘을 눌러 주소를 입력하세요. 비워 두면 홈페이지에 보이지 않습니다."));
 
       const interests = section("Research Interests");
-      interests.append(
-        field("input", draft.interests, "예: LLM acceleration, SW-HW Co-design", MAX.interests, "Research Interests", (v) => { draft.interests = v; changed(); }),
-        el("p", "me-note", "Students 목록의 카드에 보이는 한 줄입니다.")
-      );
+      const list = el("ul", "me-edu me-interests");
+      const drawInterests = () => {
+        list.innerHTML = "";
+        const full = draft.interests.filter((r) => r.card).length >= MAX.picks;
+        draft.interests.forEach((r, i) => {
+          const li = el("li", "");
+          const pick = el("label", "me-check");
+          const box = el("input", "");
+          box.type = "checkbox";
+          box.checked = r.card;
+          box.disabled = full && !r.card; // 2개를 골랐으면 나머지는 잠근다
+          box.setAttribute("aria-label", `연구 분야 ${i + 1} 목록에 표시`);
+          box.addEventListener("change", () => { r.card = box.checked; drawInterests(); list.children[i].querySelector("input").focus(); changed(); });
+          pick.append(box, el("span", "", "목록에 표시"));
+          pick.classList.toggle("is-off", box.disabled);
+          const text = field("input", r.text, "예: LLM acceleration", MAX.interest, `연구 분야 ${i + 1}`, (v) => { r.text = v; changed(); });
+          text.classList.add("me-interest");
+          const del = el("button", "me-del", "&times;");
+          del.type = "button";
+          del.setAttribute("aria-label", `연구 분야 ${i + 1} 삭제`);
+          del.addEventListener("click", () => { draft.interests.splice(i, 1); drawInterests(); changed(); });
+          li.append(pick, text, del);
+          list.appendChild(li);
+        });
+        addInterest.hidden = draft.interests.length >= MAX.interests;
+      };
+      const addInterest = button("+ 연구 분야 추가", "me-add", () => {
+        draft.interests.push({ text: "", card: !draft.interests.some((r) => r.card) });
+        drawInterests();
+        list.lastElementChild.querySelector(".me-interest").focus();
+      });
+      drawInterests();
+      interests.append(list, addInterest, el("p", "me-note", "적은 내용은 모두 상세 프로필에 나옵니다. Members 목록에는 체크한 것만 나옵니다 (1~2개)."));
       if (!alumni) add(interests);
 
       const intro = section("Introduction");
       const about = field("textarea", draft.about, "자기소개를 적어 주세요. 줄바꿈은 그대로 보입니다.", MAX.about, "Introduction", (v) => { draft.about = v; grow(about); changed(); });
-      intro.appendChild(about);
+      intro.append(about, el("p", "me-note", "안 적으면 홈페이지에 Introduction 항목이 나오지 않습니다."));
       add(intro);
 
       const edu = section("Education");
@@ -234,7 +274,7 @@
         ul.lastElementChild.querySelector("input").focus();
       });
       drawEdu();
-      edu.append(ul, addBtn);
+      edu.append(ul, addBtn, el("p", "me-note", "안 적으면 홈페이지에 Education 항목이 나오지 않습니다."));
       add(edu);
 
       if (pubSec) pubSec.appendChild(el("p", "me-note", "논문 목록은 Publications에서 자동으로 채워집니다."));
@@ -243,7 +283,15 @@
 
     function showErrors(errors) {
       if (preview) { preview = false; previewBtn.textContent = "미리보기"; draw(); }
-      if (errors[0] === "education") {
+      const interestError = {
+        interestsEmpty: "연구 분야를 하나 이상 적어 주세요.",
+        interestsPick: "Members 목록에 보일 연구 분야를 1~2개 체크해 주세요.",
+        interestsLong: "연구 분야가 너무 깁니다. 전체를 조금 줄여 주세요."
+      }[errors[0]];
+      if (interestError) {
+        holder.querySelector(".me-interests").scrollIntoView({ block: "center" });
+        setStatus(interestError, "bad");
+      } else if (errors[0] === "education") {
         holder.querySelectorAll(".me-desc").forEach((n, i) => n.classList.toggle("is-bad", !n.value.trim() && !!draft.education[i].period.trim()));
         setStatus("학력에서 기간만 적힌 줄이 있습니다.", "bad");
       } else {
@@ -254,9 +302,9 @@
 
     async function submit() {
       if (sending) return;
-      const { profile, errors } = toProfile(draft);
+      const { profile, errors } = toProfile(draft, alumni);
       if (errors.length) { showErrors(errors); return; }
-      const payload = { id, name: m.name, profile };
+      const payload = { id, name: m.name, profile: { ...profile, interests: packInterests(profile), cardInterests: undefined } };
       if (!endpoint) {
         const a = document.createElement("a");
         a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" }));

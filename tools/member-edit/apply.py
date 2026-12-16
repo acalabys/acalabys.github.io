@@ -44,17 +44,27 @@ def email(v):
     return v if re.fullmatch(r"[^\s@<>\"']+@[^\s@<>\"']+\.[^\s@<>\"']+", v) else ""
 
 
+def interest_list(v):
+    """"*A; *B; C" -> ([A, B, C], [A, B]). * 표시가 없는 예전 제출("A, B")은 앞의 2개를 목록용으로 쓴다."""
+    v = line(v, 200)
+    items = [x.strip() for x in (v.split(";") if "*" in v else v.split(","))]
+    names = list(dict.fromkeys(x.lstrip("* ") for x in items if x.lstrip("* ")))
+    picked = list(dict.fromkeys(x.lstrip("* ") for x in items if x.startswith("*") and x.lstrip("* ")))
+    return names, (picked or names)[:2]
+
+
 def merge(member, p, alumni=False):
     """허용된 항목만 바꾼 새 멤버 정보. 비운 항목은 지운다. 졸업생의 bio(졸업 연도)는 그대로 둔다."""
     edu = [{"desc": line(r.get("desc"), 200), "period": line(r.get("period"), 60)} for r in (p.get("education") or [])[:10] if isinstance(r, dict)]
     edu = [r if r["period"] else {"desc": r["desc"]} for r in edu if r["desc"]]
-    interests = line(p.get("interests"), 200)
-    new = {"bio": f"• Topic: \n{interests}" if interests else "", "email": email(p.get("email")), "about": text(p.get("about"), 3000)}
+    names, picked = interest_list(p.get("interests"))
+    new = {"bio": "", "interests": names, "cardInterests": picked, "email": email(p.get("email")), "about": text(p.get("about"), 3000)}
     new.update({k: web_link(p.get(k)) for k in LINKS})
     new["education"] = edu
     out = dict(member)
     if alumni:
-        del new["bio"]
+        for k in ("bio", "interests", "cardInterests"):
+            del new[k]
     else:
         out.pop("topic", None)
     for k, v in new.items():

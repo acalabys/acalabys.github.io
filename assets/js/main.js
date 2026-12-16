@@ -731,8 +731,18 @@ function memberSlug(m) {
   return String(m.id || m.name || "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
 // members.json의 bio("• Topic: \nAI accelerator design, ...")에서 머리말을 떼어 연구 분야만 반환 ("topic" 필드가 있으면 우선)
+// 연구 분야 목록. interests가 없으면 예전 방식(bio의 "• Topic: A, B")에서 읽는다
 function memberInterests(m) {
-  return String(m.topic || m.bio || "").replace(/^\s*•?\s*topic\s*:?\s*/i, "").trim();
+  if (Array.isArray(m.interests)) return m.interests;
+  const old = String(m.bio || "").match(/^\s*•?\s*topic\s*:\s*([\s\S]*)$/i);
+  return old ? old[1].split(",").map((x) => x.trim()).filter(Boolean) : [];
+}
+
+// Members 목록 카드에 보일 연구 분야(최대 2개). 고른 것이 없으면 앞의 2개
+function memberCardInterests(m) {
+  const all = memberInterests(m);
+  const picked = all.filter((x) => (m.cardInterests || []).includes(x));
+  return (picked.length ? picked : all).slice(0, 2);
 }
 
 const CARD_ICONS = {
@@ -753,7 +763,7 @@ const MEMBER_SOCIALS = [
   { key: "email", label: "Email", svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>' }
 ];
 
-// 멤버 상세 카드: 사진 + 이름/아이콘 링크 / Introduction / Education / Publications(자동 수집)
+// 멤버 상세 카드: 사진 + 이름/아이콘 링크 / Research Interests / Introduction / Education / Publications(자동 수집)
 function buildMemberDetail(m, pubsRaw, onClose) {
   // 논문 저자 매칭용 이름 (aliases: 논문에 다르게 표기된 이름)
   const names = [m.name, ...(m.aliases || [])].map(normalizeAuthorName);
@@ -806,10 +816,18 @@ function buildMemberDetail(m, pubsRaw, onClose) {
     return sec;
   };
 
-  // ---- Introduction ----
-  if (m.about || memberInterests(m)) {
+  // ---- Research Interests ----
+  const interests = memberInterests(m);
+  if (interests.length) {
+    const ul = el("ul", "member-detail-list");
+    interests.forEach((x) => ul.appendChild(el("li", "", safeText(x))));
+    section("Research Interests").appendChild(ul);
+  }
+
+  // ---- Introduction (적은 사람만) ----
+  if (m.about) {
     const p = el("p", "member-about");
-    p.textContent = m.about || memberInterests(m);
+    p.textContent = m.about;
     section("Introduction").appendChild(p);
   }
 
@@ -1006,11 +1024,10 @@ function renderMembers(members) {
         sec.appendChild(content);
         body.appendChild(sec);
       };
-      const interests = memberInterests(m);
-      if (interests) {
-        // 쉼표로 나뉜 분야를 한 줄에 하나씩 (쉼표는 표시하지 않음)
+      const interests = memberCardInterests(m);
+      if (interests.length) {
         const p = el("p");
-        interests.split(/,\s*/).forEach((item) => p.appendChild(el("span", "member-interest", safeText(item))));
+        interests.forEach((item) => p.appendChild(el("span", "member-interest", safeText(item))));
         cardSection(CARD_ICONS.interests, "Research Interests", p);
       }
       if (m.email) {

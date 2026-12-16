@@ -34,6 +34,10 @@ textarea.me-field:focus { color: var(--text); }
 
 .me-edu { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .me-edu li { display: grid; grid-template-columns: minmax(0, 1fr) 210px 36px; gap: 8px; }
+.me-edu.me-interests li { grid-template-columns: auto minmax(0, 1fr) 36px; align-items: stretch; }
+.me-check { display: inline-flex; align-items: center; gap: 6px; padding-right: 4px; font-size: .8125rem; color: var(--muted); white-space: nowrap; cursor: pointer; }
+.me-check input { width: 17px; height: 17px; margin: 0; accent-color: #1f5fc4; }
+.me-check.is-off { opacity: .45; cursor: default; }
 .me-del { border: 1px solid var(--line); border-radius: 6px; background: transparent; color: var(--muted); font-size: 1.1rem; cursor: pointer; }
 .me-del:hover { color: #d64545; border-color: #d64545; }
 
@@ -55,6 +59,8 @@ textarea.me-field:focus { color: var(--text); }
 @media (max-width: 640px) {
   .me-edu li { grid-template-columns: minmax(0, 1fr) 36px; padding-bottom: 8px; }
   .me-edu .me-desc { grid-column: 1 / -1; }
+  .me-check { grid-column: 1 / -1; grid-row: 2; }
+  .me-edu.me-interests li { grid-template-columns: minmax(0, 1fr) 36px; }
   .me-link { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .me-code { flex: 1 1 100%; width: 100%; }
   .me-bar .me-btn { flex: 1; }
