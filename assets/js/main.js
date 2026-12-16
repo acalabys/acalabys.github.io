@@ -379,6 +379,12 @@ function renderResearchPage(research, site) {
       li.appendChild(btn);
       ul.appendChild(li);
     });
+    // 클릭했던 가지에 포커스가 남아 있으면 그 패널이 계속 펼쳐져 있으므로, 다른 패널에 마우스가 오면 포커스를 푼다
+    row.addEventListener("mouseenter", () => {
+      const active = document.activeElement;
+      const activeRow = active && active.closest(".rt-row");
+      if (activeRow && activeRow !== row) active.blur();
+    });
     wrap.appendChild(row);
   });
 

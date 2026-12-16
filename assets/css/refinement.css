@@ -179,7 +179,7 @@ h3 { font-size: 1.2rem; }
     linear-gradient(90deg, #ffffff08 1px, transparent 1px) 0 0 / 40px 40px,
     radial-gradient(120% 140% at 0% 50%, #12407e 0%, #08214a 45%, #04112a 100%);
   color: #fff; transition: box-shadow .3s ease, border-color .3s ease; }
-.rt-row:hover, .rt-row:focus-within { border-color: #2a7be0; box-shadow: 0 18px 50px #031a4040, 0 0 0 1px #2a7be055; }
+.rt-row:hover, .rt-row:has(:focus-visible) { border-color: #2a7be0; box-shadow: 0 18px 50px #031a4040, 0 0 0 1px #2a7be055; }
 .rt-visual { position: relative; align-self: center; padding: 18px 0 18px 18px; }
 .rt-visual img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 10px; box-shadow: 0 10px 30px #02102a66; transition: filter .3s ease; }
 .rt-side { display: flex; flex-direction: column; justify-content: center; padding: 30px 36px 30px 0; min-width: 0; }
@@ -205,11 +205,11 @@ h3 { font-size: 1.2rem; }
 .rt-node:hover .rt-arrow, .rt-node:focus-visible .rt-arrow { transform: translateX(4px); }
 /* 마우스가 있는 넓은 화면: 처음엔 가지를 접어두고, 박스에 올리면(또는 키보드로 들어오면) 펼침 */
 @media (hover: hover) and (min-width: 861px) {
-  .rt-row:not(:hover):not(:focus-within) .rt-branches::before { transform: scaleX(0); transition-delay: 0s; }
-  .rt-row:not(:hover):not(:focus-within) .rt-branch::before { transform: scaleX(0); transition-delay: 0s; }
-  .rt-row:not(:hover):not(:focus-within) .rt-branch::after { transform: scaleY(0); transition-delay: 0s; }
-  .rt-row:not(:hover):not(:focus-within) .rt-node { opacity: 0; transform: translateX(-14px); transition-delay: 0s; }
-  .rt-row:hover .rt-hint, .rt-row:focus-within .rt-hint { opacity: 0; }
+  .rt-row:not(:hover):not(:has(:focus-visible)) .rt-branches::before { transform: scaleX(0); transition-delay: 0s; }
+  .rt-row:not(:hover):not(:has(:focus-visible)) .rt-branch::before { transform: scaleX(0); transition-delay: 0s; }
+  .rt-row:not(:hover):not(:has(:focus-visible)) .rt-branch::after { transform: scaleY(0); transition-delay: 0s; }
+  .rt-row:not(:hover):not(:has(:focus-visible)) .rt-node { opacity: 0; transform: translateX(-14px); transition-delay: 0s; }
+  .rt-row:hover .rt-hint, .rt-row:has(:focus-visible) .rt-hint { opacity: 0; }
   .rt-row:hover .rt-visual img { filter: brightness(1.12); }
 }
 @media (hover: none), (max-width: 860px) { .rt-hint { display: none; } }
@@ -240,7 +240,7 @@ h3 { font-size: 1.2rem; }
     linear-gradient(#1f6fd60b 1px, transparent 1px) 0 0 / 40px 40px,
     linear-gradient(90deg, #1f6fd60b 1px, transparent 1px) 0 0 / 40px 40px,
     radial-gradient(120% 140% at 0% 50%, #ffffff 0%, #f1f6fd 50%, #e3ecf8 100%); }
-:root:not([data-theme="dark"]) .rt-row:hover, :root:not([data-theme="dark"]) .rt-row:focus-within { border-color: #8fb3e0; box-shadow: 0 18px 44px #1452b81f, 0 0 0 1px #8fb3e055; }
+:root:not([data-theme="dark"]) .rt-row:hover, :root:not([data-theme="dark"]) .rt-row:has(:focus-visible) { border-color: #8fb3e0; box-shadow: 0 18px 44px #1452b81f, 0 0 0 1px #8fb3e055; }
 :root:not([data-theme="dark"]) .rt-visual img { box-shadow: 0 8px 24px #1452b81f; }
 :root:not([data-theme="dark"]) .rt-head h2 { color: #0d2c5a; }
 :root:not([data-theme="dark"]) .rt-head p, :root:not([data-theme="dark"]) .rt-node-sub { color: #4a6b96; }
