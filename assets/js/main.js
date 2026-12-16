@@ -363,7 +363,8 @@ function renderResearchPage(research, site) {
         <span class="rt-arrow" aria-hidden="true">→</span>`;
       btn.addEventListener("click", () => {
         // 관련 연구는 모든 분야에서 찾는다 (예: Low-Power는 여러 연구에 걸침)
-        const rel = research.filter((r) => (r.topics || []).includes(b.name));
+        const rel = research.filter((r) => (r.topics || []).includes(b.name))
+          .sort((x, y) => (y.highlight === c.title) - (x.highlight === c.title)); // 이 분야의 연구를 먼저
         const topic = {
           kind: "topic",
           img: c.imgLight || c.img,

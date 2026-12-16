@@ -7,18 +7,69 @@
     "link": "research.html#algorithm",
     "highlight": "Algorithm",
     "topics": [
-      "LLM"
+      "Quantization"
     ],
     "group": "Full-Stack Optimization",
-    "name": "Efficient Algorithm for Deep Learning Models",
+    "name": "Low-bit LLM Quantization",
     "venues": [
       "ICLR'26"
     ],
     "summary": [
-      "We are focusing on hardware-efficient algorithms for large foundation models by leveraging various model compression techniques(Quantization, Pruning, Knowledge Distillation, etc.). We provide optimal, lightweight solutions for target hardware by directly optimizing the trade-offs among storage, computation and accuracy."
+      "Low-bit quantization of LLM weights and activations, with the remaining error recovered by a compact low-rank term.",
+      "Compression is tuned to the target hardware, balancing storage, computation, and accuracy."
     ],
     "refs": [
       "Yeonsik Park, Hyeonseong Kim, Jiyun Han, and Seungkyu Choi, \"SERQ: Saliency-Aware Low-Rank Error Reconstruction for LLM Quantization,\" International Conference on Learning Representations (ICLR), 2026."
+    ]
+  },
+  {
+    "img": "assets/img/research_3/kv_cache.webp",
+    "title": "KV Cache Compression",
+    "caption": "Sub-4-bit KV Cache for Long-Context LLMs",
+    "link": "research.html#algorithm",
+    "highlight": "Algorithm",
+    "topics": [
+      "Quantization"
+    ],
+    "group": "Full-Stack Optimization",
+    "name": "KV Cache Compression for Long-Context LLMs",
+    "venues": [
+      "ICCAD'26"
+    ],
+    "summary": [
+      "In long-context LLM serving, the KV cache dominates GPU memory and latency. MeltKV compresses it below 4 bits, down to 1 bit, with vector quantization.",
+      "Variable-bit indices are packed into standard uint8 and uint16 words, so no bits are lost to padding.",
+      "At comparable perplexity, it uses 48.1% less memory and runs at 52.9% lower latency than prior vector-quantization methods."
+    ],
+    "refs": [
+      "Jiyun Han, Seongjoon Cho, and Seungkyu Choi, \"MeltKV: Memory-Aligned KV Cache Compression via Variable-Bit Packed Vector Quantization for Long-Context LLMs,\" IEEE/ACM International Conference on Computer-Aided Design (ICCAD), 2026."
+    ]
+  },
+  {
+    "img": "assets/img/research_3/vector_search.webp",
+    "title": "Low-Precision Vector Search",
+    "caption": "Fast Retrieval for RAG",
+    "link": "research.html#algorithm",
+    "highlight": "Algorithm",
+    "topics": [
+      "RAG",
+      "ASIC",
+      "Memory-Centric"
+    ],
+    "group": "Full-Stack Optimization",
+    "name": "Low-Precision Vector Search for RAG",
+    "venues": [
+      "JSA'26",
+      "TC'26"
+    ],
+    "summary": [
+      "RAG depends on fast vector search, and graph-based search is limited by memory bandwidth. We search with 8-bit data and use higher precision only where accuracy needs it.",
+      "Q-VESA mixes 8- and 16-bit precision during graph traversal. BAGS splits each vector into upper and lower 8 bits, and re-ranks with both.",
+      "The dedicated accelerators run up to 58.3× (Q-VESA) and 63.4× (BAGS) faster than CPU baselines."
+    ],
+    "refs": [
+      "Seongjoon Cho, Junyoung Park, Minje Park, and Seungkyu Choi, \"BAGS: A Bit-Partitioned Quantization-Aware Architecture for Accelerating Graph-based Approximate Nearest Neighbor Search,\" Journal of Systems Architecture (JSA), 2026.",
+      "Seongjoon Cho, Junyoung Park, Donghyun Kang, Moohyeon Nam, Hongchan Roh, Moo-Kyoung Chung, Se-Hyun Yang, and Seungkyu Choi, \"Q-VESA: Accelerating Quantization-Aware Vector Search for Fast Retrieval in Prompt Engineering,\" IEEE Transactions on Computers, Mar. 2026."
     ]
   },
   {
@@ -29,10 +80,10 @@
     "link": "research.html#algorithm",
     "highlight": "Algorithm",
     "topics": [
-      "On-device"
+      "Quantization"
     ],
     "group": "Full-Stack Optimization",
-    "name": "AI System Design With Hardware-Friendly Algorithm",
+    "name": "Low-bit Training for On-device AI",
     "venues": [
       "ICCAD'21",
       "DAC'19"
@@ -55,7 +106,7 @@
     "highlight": "Circuits",
     "topics": [
       "ASIC",
-      "Accelerator"
+      "AI Accelerator"
     ],
     "group": "Full-Stack Optimization",
     "name": "A Dataflow Architecture Design (AI Processor)",
@@ -77,8 +128,8 @@
     "link": "research.html#circuits",
     "highlight": "Circuits",
     "topics": [
-      "Accelerator",
-      "Data Format"
+      "ASIC",
+      "AI Accelerator"
     ],
     "group": "Domain-Specific Accelerator",
     "name": "Mixed-precision Processing units",
@@ -91,7 +142,7 @@
     ],
     "refs": [
       "Seungkyu Choi, Jaekang Shin, and Lee-Sup Kim, \"A Deep Neural Network Training Architecture with Inference-aware Heterogeneous Data-type,\" IEEE Transactions on Computers, May 2022.",
-      "Jongwoo Park, Hyeonsung Kim, Jiyun Han, and Seungkyu Choi, \"A Mixed-Precision Architecture for Efficient DNN Training with Inference-aware Data-type,\" ACM/IEEE Design Automation Conference (DAC), 2025."
+      "Jongwoo Park, Hyeonsung Kim, Jiyun Han, and Seungkyu Choi, \"Precon: A Precision-Convertible Architecture for Accelerating Quantized Deep Learning Models across Various Domains Including LLMs,\" ACM/IEEE Design Automation Conference (DAC), 2025."
     ]
   },
   {
@@ -102,7 +153,8 @@
     "link": "research.html#circuits",
     "highlight": "Circuits",
     "topics": [
-      "Accelerator"
+      "ASIC",
+      "AI Accelerator"
     ],
     "group": "Domain-Specific Accelerator",
     "name": "Sparsity-aware PE architecture",
@@ -120,50 +172,54 @@
     ]
   },
   {
-    "img": "assets/img/research_2/mersit.png",
-    "thumb": "assets/img/research_thumb/mersit.webp",
-    "title": "MERSIT",
-    "caption": "A Novel 8-bit PTQ Data Format for Various DNNs",
+    "img": "assets/img/research_3/number_format.webp",
+    "title": "Number Formats for LLMs",
+    "caption": "Accurate Low-Precision LLM Inference",
     "link": "research.html#architecture",
     "highlight": "Architecture",
     "topics": [
-      "Data Format"
+      "AI Accelerator"
     ],
     "group": "Domain-Specific Accelerator",
-    "name": "Hardware-Efficient Data Formats",
+    "name": "Number Formats for Low-Precision AI",
     "venues": [
+      "HPCA'27",
+      "ISLPED'26",
       "DAC'24"
     ],
     "summary": [
-      "A novel 8-bit PTQ data format designed for various DNNs",
-      "Leveraging the dynamic configuration of exponent and fraction bits derived from Posit data format, but demonstrates enhanced decoding efficiency"
+      "We design number formats whose values follow the distribution of the data, so accuracy holds at 8 bits and below.",
+      "Each format is designed together with its processing element, keeping decoding and multiplication hardware small.",
+      "This line of work runs from MERSIT (8-bit) to L²Mersit (sub-8-bit) and HF4 (low-precision LLM inference)."
     ],
     "refs": [
+      "Myeongjin Kim, Hyeonseong Kim, Jiyun Han, and Seungkyu Choi, \"HF4: A Hyperbolic Number Format for Accurate and Multiplier-Free Low-Precision LLM Inference,\" IEEE International Symposium on High-Performance Computer Architecture (HPCA), 2027.",
+      "Myeongjin Kim, Hyeonseong Kim, Ik Joon Chang, and Seungkyu Choi, \"L²Mersit: A Scaling-Free Sub-8-bit Data Format for On-Device Reliable Large Language Model Serving,\" IEEE/ACM International Symposium on Low Power Electronics and Design (ISLPED), 2026.",
       "Nguyen-Dong Ho, Gyujun Jeong, Cheol-Min Kang, Seungkyu Choi, and Ik-Joon Chang, \"MERSIT: A Hardware-Efficient 8-bit Data Format with Enhanced Post-Training Quantization DNN Accuracy\" ACM/IEEE Design Automation Conference (DAC), 2024."
     ]
   },
   {
-    "img": "assets/img/research_2/pnm.png",
-    "thumb": "assets/img/research_thumb/pnm.webp",
-    "title": "Memory-Efficient Architecture",
-    "caption": "Scalable Hardware-Software Solutions for Massive-Scale AI Retrieval Systems",
+    "img": "assets/img/research_3/in_storage.webp",
+    "title": "In-Storage Vector Search",
+    "caption": "Billion-Scale Retrieval on CPU and SSD",
     "link": "research.html#architecture",
     "highlight": "Architecture",
     "topics": [
-      "Memory-Centric"
+      "Memory-Centric",
+      "RAG"
     ],
     "group": "Domain-Specific Accelerator",
-    "name": "Memory-Efficient Architecture for Vector Search",
+    "name": "Billion-Scale Vector Search with In-Storage Computing",
     "venues": [
-      "DAC'26",
-      "TC'26"
+      "DAC'26"
     ],
     "summary": [
-      "We specialize in architecting scalable hardware-software solutions to eliminate memory and I/O bottlenecks in massive-scale AI retrieval systems. Our research bridges CPU, custom ASIC, and in-storage processing to accelerate vector similarity search for large language models. By pioneering novel data quantization schemes and speculative execution models, we deliver ultra-fast, high-recall vector databases tailored for modern AI workloads."
+      "At billion scale, vectors no longer fit in memory and SSD I/O dominates latency. LOHA splits the work: the CPU traverses the graph, and an accelerator inside the SSD re-ranks the candidates.",
+      "Speculative re-ranking starts before the traversal ends, so the two stages overlap.",
+      "Throughput improves by up to 9.6× over CPU, 6.2× over GPU, and 4.0× over in-storage baselines."
     ],
     "refs": [
-      "Seongjoon Cho, Junyoung Park, Donghyun Kang, Moohyeon Nam, Hongchan Roh, Moo-Kyoung Chung, Se-Hyun Yang, and Seungkyu Choi, \"LOHA: A Latency-Optimized CPU-Storage Hybrid Architecture for Billion-Scale Graph-based Vector Similarity Search,\" ACM/IEEE Design Automation Conference (DAC), 2026.",
-      "Seongjoon Cho, Junyoung Park, Donghyun Kang, Moohyeon Nam, Hongchan Roh, Moo-Kyoung Chung, Se-Hyun Yang, and Seungkyu Choi, \"Q-VESA: Accelerating Quantization-Aware Vector Search for Fast Retrieval in Prompt Engineering,\" IEEE Transactions on Computers, Feb. 2026."
+      "Seongjoon Cho, Junyoung Park, Donghyun Kang, Moohyeon Nam, Hongchan Roh, Se-Hyun Yang, Moo-Kyoung Chung, and Seungkyu Choi, \"LOHA: A Latency-Optimized CPU-Storage Hybrid Architecture for Billion-Scale Graph-based Vector Similarity Search,\" ACM/IEEE Design Automation Conference (DAC), 2026."
     ]
   },
   {
@@ -174,8 +230,7 @@
     "link": "research.html#architecture",
     "highlight": "Architecture",
     "topics": [
-      "Accelerator",
-      "On-device"
+      "AI Accelerator"
     ],
     "group": "Full-Stack Optimization",
     "name": "Algorithm-Hardware Co-Design for Efficient DNN Processing",
