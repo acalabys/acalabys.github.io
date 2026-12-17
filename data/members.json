@@ -52,13 +52,9 @@
       "email": "kimj@khu.ac.kr",
       "photo": "assets/img/members/mjkim.jpg",
       "links": [],
-      "homepage": "https://example.com/",
-      "github": "https://github.com/",
-      "linkedin": "https://www.linkedin.com/",
-      "scholar": "https://scholar.google.com/",
       "aliases": ["[TEST] M. Kim"],
-      "interests": ["LLM acceleration", "SW-HW Co-design", "Quantization"],
-      "cardInterests": ["LLM acceleration", "Quantization"]
+      "interests": ["LLM acceleration", "SW-HW Co-design"],
+      "cardInterests": ["LLM acceleration", "SW-HW Co-design"]
     },
     {
       "name": "Bugun Hwang",
