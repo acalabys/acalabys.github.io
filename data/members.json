@@ -40,11 +40,13 @@
     {
       "name": "Hyeonseong Kim",
       "role": "M.S. Candidate",
-      "bio": "• Topic: \nAI accelerator design, LLM acceleration",
       "email": "hsyoun2222@khu.ac.kr",
       "photo": "assets/img/members/hskim.jpg",
       "aliases": ["Hyeonsung Kim"],
-      "links": []
+      "links": [],
+      "interests": ["AI accelerator design", "Vector database acceleration"],
+      "cardInterests": ["AI accelerator design", "Vector database acceleration"],
+      "about": "My research interests lie at the intersection of computer architecture and AI systems. I focus on accelerating vector search and improving the efficiency of LLM inference through algorithmic and architectural optimizations."
     },
     {
       "name": "Myeongjin Kim",
