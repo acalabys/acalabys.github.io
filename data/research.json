@@ -23,7 +23,7 @@
     ]
   },
   {
-    "img": "assets/img/research_3/kv_cache.webp",
+    "img": "assets/img/research_papers/meltkv.webp",
     "title": "KV Cache Compression",
     "caption": "Sub-4-bit KV Cache for Long-Context LLMs",
     "link": "research.html#algorithm",
@@ -46,7 +46,7 @@
     ]
   },
   {
-    "img": "assets/img/research_3/vector_search.webp",
+    "img": "assets/img/research_papers/qvesa.webp",
     "title": "Low-Precision Vector Search",
     "caption": "Fast Retrieval for RAG",
     "link": "research.html#algorithm",
@@ -172,7 +172,7 @@
     ]
   },
   {
-    "img": "assets/img/research_3/number_format.webp",
+    "img": "assets/img/research_papers/mersit.webp",
     "title": "Number Formats for LLMs",
     "caption": "Accurate Low-Precision LLM Inference",
     "link": "research.html#architecture",
@@ -199,7 +199,7 @@
     ]
   },
   {
-    "img": "assets/img/research_3/in_storage.webp",
+    "img": "assets/img/research_papers/loha.webp",
     "title": "In-Storage Vector Search",
     "caption": "Billion-Scale Retrieval on CPU and SSD",
     "link": "research.html#architecture",
