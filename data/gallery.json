@@ -1,6 +1,19 @@
 [
   {
     "images": [
+      "assets/img/gallery/260901_lab_dinner_1.jpg",
+      "assets/img/gallery/260901_lab_dinner_2.jpg"
+    ],
+    "src": "assets/img/gallery/260901_lab_dinner_1.jpg",
+    "thumb": "assets/img/gallery/260901_lab_dinner_1.jpg",
+    "title": "Lab Dinner",
+    "desc": "",
+    "date": "2026-09-01",
+    "category": "activity",
+    "tags": []
+  },
+  {
+    "images": [
       "assets/img/gallery/260825_graduation_1.jpg",
       "assets/img/gallery/260825_graduation_2.jpg",
       "assets/img/gallery/260825_graduation_3.jpg"
