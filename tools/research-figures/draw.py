@@ -4,7 +4,8 @@
   for f in OUTDIR/*.svg; do rsvg-convert "$f" -o "${f%.svg}.png"; done
 Needs the Space Grotesk font (assets/fonts) installed for rsvg-convert.
 Outputs map to research/aca-overview(-light).webp and index/area-<name>(-light).webp ("dark" = no suffix).
-Research item pictures (popups) are real paper figures (assets/img/research_papers) and are not drawn here.
+The overview is drawn here; the three area images reuse the lab figures listed in AREA_FIGS.
+Research item pictures (popups) are real paper figures (assets/img/research_papers).
 """
 import base64
 import math
@@ -318,136 +319,29 @@ def overview(theme):
     return k.svg(W, H)
 
 
-# --------------------------------------------------------------------------- area images (own scenes)
-MONO = "DejaVu Sans Mono"
-
-
-def a_algorithm(k):
-    """Bold spot illustration: bit-width ladder (quantization) + the three serving workloads."""
-    c = k.c
-    k.t(120, 92, "bit-width", 30, c["sub"], 400, anchor="start")
-    cell, x0 = 33, 250
-    for i, (lab, n) in enumerate([("16-bit", 16), ("8-bit", 8), ("4-bit", 4)]):
-        y = 128 + i * 96
-        k.t(226, y + 36, lab, 38, anchor="end")
-        last = i == 2
-        for j in range(n):
-            k.r(x0 + j * cell, y, cell - 5, 72, c["accent"] if last else (c["a2"] if i == 1 else c["a3"]), rx=5)
-    k.arrow(x0 + 4 * cell + 24, 128 + 2 * 96 + 36, x0 + 4 * cell + 120, 128 + 2 * 96 + 36, c["accent"], 4)
-    k.t(x0 + 4 * cell + 140, 128 + 2 * 96 + 37, "4× smaller", 36, c["accent"], anchor="start")
-    # workloads
-    k.l(100, 448, 800, 448, c["line"], 2)
-    names = ["Agentic AI", "RAG", "Physical AI"]
-    for i, nm in enumerate(names):
-        cx, cy = 200 + i * 250, 528
-        s_ = 2.2
-        k.raw(f'<g transform="translate({cx},{cy}) scale({s_})">')
-        ix, iy = 0, 0
-        if i == 0:
-            k.path("M-13,-11 h26 a4,4 0 0 1 4,4 v11 a4,4 0 0 1 -4,4 h-15 l-8,7 v-7 h-3 a4,4 0 0 1 -4,-4 v-11 a4,4 0 0 1 4,-4 z", c["accent"], 2.2)
-            for d in (-7, 0, 7):
-                k.circ(d, -1, 2, c["accent"])
-        elif i == 1:
-            k.r(-14, -12, 17, 22, c["card"], c["accent"], rx=2, sw=2.2)
-            k.r(-10, -16, 17, 22, c["card"], c["accent"], rx=2, sw=2.2)
-            k.circ(7, 4, 6.5, c["card"], c["accent"], 2.2)
-            k.l(12, 9, 17, 14, c["accent"], 2.6)
-        else:
-            k.path("M-13,13 h18 M-4,13 L-4,2 L7,-9 L15,-3", c["accent"], 2.6)
-            k.circ(-4, 2, 3.2, c["card"], c["accent"], 2)
-            k.circ(7, -9, 3.2, c["card"], c["accent"], 2)
-        k.raw("</g>")
-        k.t(cx, cy + 74, nm, 30)
-
-
-def a_circuits(k):
-    """Bold spot illustration: an ASIC die next to an FPGA fabric."""
-    c = k.c
-    # ASIC
-    S, x, y = 330, 100, 150
-    for i in range(8):
-        p_ = x + 30 + i * (S - 60) / 7
-        q_ = y + 30 + i * (S - 60) / 7
-        k.r(p_ - 7, y - 26, 14, 26, c["sub"], rx=2)
-        k.r(p_ - 7, y + S, 14, 26, c["sub"], rx=2)
-        k.r(x - 26, q_ - 7, 26, 14, c["sub"], rx=2)
-        k.r(x + S, q_ - 7, 26, 14, c["sub"], rx=2)
-    k.r(x, y, S, S, c["ink"], rx=14)
-    k.r(x + 26, y + 26, S - 52, S - 52, c["card"], rx=6)
-    g = (S - 52 - 24 - 3 * 10) / 4
-    for i in range(4):
-        for j in range(3):
-            k.r(x + 38 + j * (g + 10), y + 38 + i * (g + 10), g, g, c["accent"] if (i + j) % 2 == 0 else c["a2"], rx=4)
-    k.r(x + 38 + 3 * (g + 10), y + 38, g, 4 * g + 30, c["warm"], rx=4)
-    k.t(x + S / 2, y + S + 76, "ASIC", 40)
-    # FPGA
-    fx, fy, n, s2, gap = 506, 167, 4, 56, 24
-    span = n * s2 + (n - 1) * gap
-    for i in range(n + 1):
-        yy = fy - gap / 2 + i * (s2 + gap)
-        k.l(fx - 14, yy, fx + span + 14, yy, c["line"], 3)
-        xx = fx - gap / 2 + i * (s2 + gap)
-        k.l(xx, fy - 14, xx, fy + span + 14, c["line"], 3)
-    lit = {(0, 1), (1, 1), (1, 2), (2, 2), (2, 1), (3, 2)}
-    for i in range(n):
-        for j in range(n):
-            on = (i, j) in lit
-            k.r(fx + j * (s2 + gap), fy + i * (s2 + gap), s2, s2, c["accent"] if on else c["card"],
-                c["accent"] if on else c["line"], rx=6, sw=3)
-    for i in range(n + 1):
-        for j in range(n + 1):
-            k.r(fx - gap / 2 + j * (s2 + gap) - 5, fy - gap / 2 + i * (s2 + gap) - 5, 10, 10, c["sub"], rx=2)
-    k.t(fx + span / 2, y + S + 76, "FPGA", 40)
-
-
-def a_architecture(k):
-    """Bold spot illustration: compute stacked on memory - accelerator, DRAM with PIM, SSD with in-storage compute."""
-    c = k.c
-    x, w = 290, 520
-    layers = [("Accelerator", 96), ("DRAM", 260), ("SSD", 424)]
-    for lab, y in layers:
-        k.t(x - 24, y + 52, lab, 32, anchor="end")
-    # accelerator: PE row
-    k.r(x, 96, w, 104, c["card"], c["accent"], rx=10, sw=3)
-    for j in range(8):
-        k.r(x + 20 + j * 62, 118, 50, 60, c["accent"] if j % 3 != 1 else c["a2"], rx=6)
-    # DRAM banks with PIM
-    k.r(x, 260, w, 104, c["card"], c["line"], rx=10, sw=3)
-    for j in range(6):
-        bx = x + 20 + j * 82
-        k.r(bx, 278, 70, 34, c["a3"], rx=5)
-        k.r(bx, 318, 70, 28, c["warm"], rx=5)
-    # SSD channels with ACC
-    k.r(x, 424, w, 104, c["card"], c["line"], rx=10, sw=3)
-    for j in range(6):
-        bx = x + 20 + j * 82
-        k.r(bx, 442, 70, 28, c["accent"], rx=5)
-        k.r(bx, 476, 70, 14, c["a3"], rx=3)
-        k.r(bx, 494, 70, 14, c["a3"], rx=3)
-    # data paths
-    for xx in (x + 120, x + 260, x + 400):
-        k.arrow(xx, 258, xx, 204, c["sub"], 3.5)
-        k.arrow(xx, 422, xx, 368, c["sub"], 3.5)
-    # legend
-    k.r(x, 562, 26, 26, c["warm"], rx=4)
-    k.t(x + 38, 576, "PIM", 28, c["sub"], 400, anchor="start")
-    k.r(x + 150, 562, 26, 26, c["accent"], rx=4)
-    k.t(x + 188, 576, "compute near data", 28, c["sub"], 400, anchor="start")
-
-
-AREA_SCENES = [a_algorithm, a_circuits, a_architecture]
+# --------------------------------------------------------------------------- area images
+# The three area images use the lab's own figures from the original site (assets/img/research/*.png),
+# placed on a white panel above the area title.
+AREA_FIGS = ["assets/img/research/fullstack-1.png",   # Algorithm: LLM -> low-precision models -> scheduling on GPU/NPU
+             "assets/img/research/domain-1.png",      # Circuits: AI processor PE array with buffers and DMA
+             "assets/img/research/fullstack-2.png"]   # Architecture: SoC NPU and PIM solution
 
 
 def area(theme, idx):
+    from PIL import Image
     c = THEMES[theme]
     key, title, _draw, sub = PILLARS[idx]
     k = K(c)
     W = H = 900
     k.r(0, 0, W, H, c["bg"], rx=0)
-    k.r(40, 40, W - 80, 610, c["card"], c["line"], rx=14, sw=2)
-    k.raw('<g>')
-    AREA_SCENES[idx](k)
-    k.raw('</g>')
+    k.r(40, 40, W - 80, 610, "#ffffff", c["line"], rx=14, sw=2)
+    path = AREA_FIGS[idx]
+    iw, ih = Image.open(path).size
+    bw, bh = W - 80 - 60, 610 - 60
+    sc = min(bw / iw, bh / ih)
+    w, h = iw * sc, ih * sc
+    href = "data:image/png;base64," + base64.b64encode(open(path, "rb").read()).decode()
+    k.raw(f'<image x="{(W - w) / 2:.1f}" y="{40 + (610 - h) / 2:.1f}" width="{w:.1f}" height="{h:.1f}" xlink:href="{href}"/>')
     k.t(44, 688, f"0{idx + 1}", 30, c["accent"], anchor="start")
     k.l(96, 688, 156, 688, c["accent"], 3)
     k.t(40, 772, title, 90, anchor="start")
