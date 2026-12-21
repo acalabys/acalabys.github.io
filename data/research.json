@@ -106,7 +106,7 @@
     "highlight": "Circuits",
     "topics": [
       "ASIC",
-      "AI Accelerator"
+      "Microarchitecture"
     ],
     "group": "Full-Stack Optimization",
     "name": "A Dataflow Architecture Design (AI Processor)",
@@ -129,7 +129,7 @@
     "highlight": "Circuits",
     "topics": [
       "ASIC",
-      "AI Accelerator"
+      "Microarchitecture"
     ],
     "group": "Domain-Specific Accelerator",
     "name": "Mixed-precision Processing units",
@@ -154,7 +154,7 @@
     "highlight": "Circuits",
     "topics": [
       "ASIC",
-      "AI Accelerator"
+      "Microarchitecture"
     ],
     "group": "Domain-Specific Accelerator",
     "name": "Sparsity-aware PE architecture",
@@ -178,7 +178,7 @@
     "link": "research.html#architecture",
     "highlight": "Architecture",
     "topics": [
-      "AI Accelerator"
+      "Microarchitecture"
     ],
     "group": "Domain-Specific Accelerator",
     "name": "Number Formats for Low-Precision AI",
@@ -230,7 +230,7 @@
     "link": "research.html#architecture",
     "highlight": "Architecture",
     "topics": [
-      "AI Accelerator"
+      "Microarchitecture"
     ],
     "group": "Full-Stack Optimization",
     "name": "Algorithm-Hardware Co-Design for Efficient DNN Processing",
