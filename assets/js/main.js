@@ -633,16 +633,16 @@ function renderPublications(itemsRaw) {
 
   const items = (itemsRaw || []).map(normalizePub);
 
-  const regionSeg = document.getElementById("pubRegion");
-  const typeSel = document.getElementById("pubType");
+  // 위쪽 버튼(All / Conference / Journal)으로 종류를 고른다
+  const typeSeg = document.getElementById("pubType");
   const searchIn = document.getElementById("pubSearch");
 
-  let state = { region: "", type: "", q: "" };
+  let state = { type: "", q: "" };
 
-  const setActiveSeg = (region) => {
-    if (!regionSeg) return;
-    [...regionSeg.querySelectorAll(".seg-btn")].forEach(btn => {
-      const active = (btn.dataset.region || "") === region;
+  const setActiveSeg = (type) => {
+    if (!typeSeg) return;
+    [...typeSeg.querySelectorAll(".seg-btn")].forEach(btn => {
+      const active = (btn.dataset.type || "") === type;
       btn.classList.toggle("active", active);
       btn.setAttribute("aria-pressed", String(active));
     });
@@ -652,7 +652,6 @@ function renderPublications(itemsRaw) {
     const q = (state.q || "").trim().toLowerCase();
 
     const filtered = items.filter(p => {
-      const matchRegion = !state.region || p.region === state.region;
       const matchType = !state.type || p.type === state.type;
 
       const hay = [
@@ -663,7 +662,7 @@ function renderPublications(itemsRaw) {
       ].join(" ").toLowerCase();
 
       const matchQ = !q || hay.includes(q);
-      return matchRegion && matchType && matchQ;
+      return matchType && matchQ;
     });
 
     // group by year desc
@@ -703,16 +702,11 @@ function renderPublications(itemsRaw) {
   };
 
   // events
-  regionSeg?.addEventListener("click", (e) => {
+  typeSeg?.addEventListener("click", (e) => {
     const btn = e.target.closest(".seg-btn");
     if (!btn) return;
-    state.region = btn.dataset.region || "";
-    setActiveSeg(state.region);
-    apply();
-  });
-
-  typeSel?.addEventListener("change", () => {
-    state.type = typeSel.value || "";
+    state.type = btn.dataset.type || "";
+    setActiveSeg(state.type);
     apply();
   });
 

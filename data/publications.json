@@ -14,6 +14,17 @@
   },
   {
     "year": 2026,
+    "date": "2026-12",
+    "region": "international",
+    "type": "journal",
+    "title": "L-Precon: A Precision-Convertible Architecture for Accelerating Quantized Large Language Models with Various Precision Levels",
+    "authors": "Hyeonseong Kim, Sanghun Kang, Jiyun Han and Seungkyu Choi",
+    "venueDisplay": "IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems (TCAD)",
+    "marks": ["top-tier", "scie"],
+    "links": []
+  },
+  {
+    "year": 2026,
     "date": "2026-07",
     "region": "international",
     "type": "conference",
