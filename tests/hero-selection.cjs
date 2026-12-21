@@ -9,7 +9,7 @@ const rng = seed => () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 429496
 for (let seed = 0; seed < 100; seed++) {
   const slides = selectHeroSlides(research, gallery, now, rng(seed));
   assert.equal(slides.length, 6);
-  for (const [category, count] of [['research', 1], ['academic', 3], ['activity', 2]]) {
+  for (const [category, count] of [['research', 0], ['academic', 3], ['activity', 3]]) {
     assert.equal(slides.filter(s => s.category === category).length, count);
   }
   assert.equal(new Set(slides.map(s => s.img)).size, 6);
@@ -29,4 +29,4 @@ const small = selectHeroSlides([], [{ date: '2026-05-01', category: 'academic', 
 assert.equal(small.length, 3);
 assert.equal(new Set(small.map(s => s.img)).size, 3);
 assert.deepEqual(selectHeroSlides([], gallery, new Date(2030, 8, 7)), []);
-console.log('PASS: 100 selections, 1/3/2 counts, event diversity, unique existing images, two-year boundary, future/invalid dates, leap day, sparse and expired galleries.');
+console.log('PASS: 100 selections, 0/3/3 counts (gallery only), event diversity, unique existing images, two-year boundary, future/invalid dates, leap day, sparse and expired galleries.');

@@ -48,15 +48,11 @@
       shuffle(extras).forEach(add);
       return chosen;
     };
+    // Only Gallery photos (Academic + Activities); research figures are not used here.
     const academic = pickPhotos("academic", 3);
-    const activity = pickPhotos("activity", 2);
-    const researchItem = shuffle((research || []).filter(item => item.img))[0];
-    const researchSlide = researchItem && {
-      img: researchItem.img, category: "research", title: researchItem.title || "Research",
-      caption: researchItem.caption || researchItem.summary || "", link: researchItem.link || "research.html"
-    };
+    const activity = pickPhotos("activity", 3);
     // Interleave categories. Never repeat or use old photos just to fill a slot.
-    return [academic[0], researchSlide, activity[0], academic[1], activity[1], academic[2]].filter(Boolean);
+    return [academic[0], activity[0], academic[1], activity[1], academic[2], activity[2]].filter(Boolean);
   }
   if (typeof module !== "undefined" && module.exports) module.exports = { selectHeroSlides };
   else scope.selectHeroSlides = selectHeroSlides;
