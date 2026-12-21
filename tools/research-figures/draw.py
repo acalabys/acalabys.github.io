@@ -318,18 +318,205 @@ def overview(theme):
     return k.svg(W, H)
 
 
+# --------------------------------------------------------------------------- area images (own scenes)
+MONO = "DejaVu Sans Mono"
+
+
+def a_algorithm(k):
+    """LLM serving scene: requests -> batcher -> decoder layers (INT4 weights) with a compressed KV cache."""
+    c = k.c
+    # requests
+    reqs = [("Agentic AI", 0), ("RAG", 1), ("Physical AI", 2)]
+    for lab, i in reqs:
+        y = 120 + i * 92
+        k.r(70, y, 170, 64, c["card"], c["line"], rx=8)
+        ix, iy = 98, y + 32
+        if i == 0:
+            k.path(f"M{ix - 13},{iy - 11} h26 a4,4 0 0 1 4,4 v11 a4,4 0 0 1 -4,4 h-15 l-8,7 v-7 h-3 a4,4 0 0 1 -4,-4 v-11 a4,4 0 0 1 4,-4 z", c["accent"], 2.2)
+            for d in (-7, 0, 7):
+                k.circ(ix + d, iy - 1, 2, c["accent"])
+        elif i == 1:
+            k.r(ix - 14, iy - 12, 17, 22, c["card"], c["accent"], rx=2, sw=2.2)
+            k.r(ix - 10, iy - 16, 17, 22, c["card"], c["accent"], rx=2, sw=2.2)
+            k.circ(ix + 7, iy + 4, 6.5, c["card"], c["accent"], 2.2)
+            k.l(ix + 12, iy + 9, ix + 17, iy + 14, c["accent"], 2.6)
+        else:
+            k.path(f"M{ix - 13},{iy + 13} h18 M{ix - 4},{iy + 13} L{ix - 4},{iy + 2} L{ix + 7},{iy - 9} L{ix + 15},{iy - 3}", c["accent"], 2.6)
+            k.circ(ix - 4, iy + 2, 3.2, c["card"], c["accent"], 2)
+            k.circ(ix + 7, iy - 9, 3.2, c["card"], c["accent"], 2)
+        k.t(124, y + 33, lab, 20, anchor="start")
+        k.arrow(242, y + 32, 286, 268 + (i - 1) * 18)
+    # batcher
+    k.r(290, 218, 46, 120, c["a3"], c["accent"], rx=6, sw=2)
+    k.t(313, 278, "batch", 16, rot=-90)
+    k.arrow(338, 278, 372, 278)
+    # LLM block
+    k.r(376, 86, 250, 464, c["panel"], rx=12)
+    k.t(501, 116, "LLM decoder", 22)
+    for i in range(3):
+        y = 146 + i * 122
+        k.r(392, y, 218, 104, c["card"], c["line"], rx=8)
+        k.r(404, y + 14, 92, 76, c["a3"], rx=6)
+        k.t(450, y + 52, "Attention", 16)
+        k.r(506, y + 14, 92, 76, c["card"], c["accent"], rx=6, sw=2)
+        k.t(552, y + 44, "FFN", 17)
+        k.r(524, y + 60, 56, 20, c["accent"], rx=4)
+        k.t(552, y + 70.5, "INT4", 13, "#ffffff")
+        if i < 2:
+            k.arrow(501, y + 104, 501, y + 122)
+        # to KV cache
+        k.arrow(450, y + 92, 450, y + 98, c["sub"])
+        k.path(f"M{496},{y + 30} C{640},{y + 30} {640},{y + 30} {664},{y + 40 + i * 10}", c["sub"], 1.8)
+    k.arrow(626, 520, 664, 520)
+    k.t(700, 520, "tokens", 18, c["sub"], 400, anchor="start")
+    # KV cache
+    k.r(664, 86, 166, 380, c["card"], c["accent"], rx=10, sw=2)
+    k.t(747, 114, "KV cache", 20)
+    for r_ in range(9):
+        for q_ in range(6):
+            lvl = (r_ * 3 + q_ * 5) % 4
+            col = [c["a3"], c["a2"], c["accent"], c["warm"]][lvl] if (r_ + q_) % 5 else c["a3"]
+            k.r(682 + q_ * 22, 136 + r_ * 26, 18, 18, col, rx=3)
+    k.t(747, 384, "≤ 4-bit indices", 16, c["sub"], 400)
+    k.l(682, 404, 812, 404, c["line"], 1.5)
+    for i in range(4):
+        k.r(682 + i * 34, 412, 28, 26, c["panel"], c["line"], rx=3)
+    k.t(747, 450, "codebooks", 15, c["sub"], 400)
+
+
+def a_circuits(k):
+    """RTL-to-silicon flow: RTL -> synthesis -> FPGA prototype / ASIC tape-out."""
+    c = k.c
+    # RTL code card
+    k.r(70, 80, 330, 230, c["card"], c["line"], rx=10)
+    k.t(92, 108, "RTL", 22, anchor="start")
+    lines = [("module", " pe_array #(N=16)"), ("  input", " clk, rst_n,"), ("  input", " [7:0] a, w,"),
+             ("  output", " [23:0] psum"), ("  always", " @(posedge clk)"), ("endmodule", "")]
+    for i, (kw, rest) in enumerate(lines):
+        y = 146 + i * 26
+        k.raw(f'<text x="92" y="{y}" font-family="{MONO}" font-size="15" dominant-baseline="middle" xml:space="preserve">'
+              f'<tspan fill="{c["accent"]}">{kw}</tspan><tspan fill="{c["ink"]}">{rest}</tspan></text>')
+    # synthesis: gate netlist
+    k.r(440, 80, 390, 230, c["card"], c["line"], rx=10)
+    k.t(462, 108, "Synthesis", 22, anchor="start")
+    def gate(x, y):
+        k.path(f"M{x},{y} h18 a18,18 0 0 1 0,36 h-18 z", c["ink"], 2, c["a3"])
+    for (gx, gy) in [(480, 140), (480, 230), (600, 185), (720, 150), (720, 236)]:
+        gate(gx, gy)
+    for (x1, y1, x2, y2) in [(516, 158, 600, 195), (516, 248, 600, 211), (636, 203, 720, 168), (636, 203, 720, 254)]:
+        k.path(f"M{x1},{y1} H{(x1 + x2) / 2} V{y2} H{x2}", c["sub"], 2)
+    for gy in (146, 166, 236, 256):
+        k.l(458, gy, 480, gy, c["sub"], 2)
+    for gy in (168, 254):
+        k.l(756, gy, 790, gy, c["sub"], 2)
+        k.circ(794, gy, 4, c["accent"])
+    k.arrow(400, 196, 438, 196)
+    # branches
+    k.path("M635,312 V340 H235 V372", c["sub"], 2.2)
+    k.path("M635,340 H635 V372", c["sub"], 2.2)
+    k.arrow(235, 362, 235, 376)
+    k.arrow(635, 362, 635, 376)
+    # FPGA prototype board
+    k.r(70, 380, 330, 240, c["card"], c["line"], rx=10)
+    k.t(92, 408, "FPGA prototype", 22, anchor="start")
+    k.r(100, 430, 270, 160, "#14532d" if c is THEMES["light"] else "#0f3d22", rx=8)
+    k.r(180, 468, 92, 92, "#111827", rx=4)
+    for i in range(7):
+        k.l(186 + i * 13, 462, 186 + i * 13, 468, "#9ca3af", 2)
+        k.l(186 + i * 13, 560, 186 + i * 13, 566, "#9ca3af", 2)
+    k.t(226, 514, "FPGA", 15, "#e5e7eb")
+    for i in range(4):
+        k.r(296, 452 + i * 30, 52, 20, "#d1d5db", rx=2)
+    k.r(116, 452, 44, 30, "#9ca3af", rx=2)
+    k.r(116, 540, 44, 30, "#9ca3af", rx=2)
+    # ASIC die
+    k.r(440, 380, 390, 240, c["card"], c["line"], rx=10)
+    k.t(462, 408, "ASIC tape-out", 22, anchor="start")
+    dx, dy, S = 540, 428, 176
+    k.r(dx, dy, S, S, "#7c4a12" if c is THEMES["light"] else "#6b3f0e", "#3b2206", rx=4, sw=2)
+    for i in range(14):
+        p_ = dx + 10 + i * (S - 20) / 13
+        q_ = dy + 10 + i * (S - 20) / 13
+        k.r(p_ - 3, dy + 3, 6, 7, "#f2c879", rx=1)
+        k.r(p_ - 3, dy + S - 10, 6, 7, "#f2c879", rx=1)
+        k.r(dx + 3, q_ - 3, 7, 6, "#f2c879", rx=1)
+        k.r(dx + S - 10, q_ - 3, 7, 6, "#f2c879", rx=1)
+    blocks = [(18, 18, 60, 64, "PE"), (82, 18, 60, 64, "PE"), (146, 18, 12, 140, ""), (18, 86, 124, 34, "SRAM"),
+              (18, 124, 60, 34, "CTRL"), (82, 124, 60, 34, "I/O")]
+    for bx, by, bw, bh, lab in blocks:
+        k.r(dx + bx, dy + by, bw, bh, "none", "#f8e3b5", rx=1, sw=1.6)
+        if lab:
+            k.t(dx + bx + bw / 2, dy + by + bh / 2, lab, 13, "#fbe9c6")
+
+
+def a_architecture(k):
+    """System view: host CPU, AI accelerator (microarchitecture), and memory-centric compute near DRAM and SSD."""
+    c = k.c
+    # host CPU
+    k.r(70, 250, 130, 120, c["card"], c["line"], rx=10)
+    for i in range(2):
+        for j in range(2):
+            k.r(92 + j * 46, 268 + i * 44, 38, 36, c["panel"], c["line"], rx=4)
+    k.t(135, 392, "Host CPU", 18, c["sub"])
+    # accelerator
+    k.r(250, 96, 300, 430, c["panel"], rx=12)
+    k.t(400, 128, "AI accelerator", 22)
+    k.r(268, 150, 264, 34, c["card"], c["line"], rx=5)
+    k.t(400, 167, "Controller · scheduler", 15)
+    k.r(268, 196, 52, 234, c["card"], c["line"], rx=5)
+    k.t(294, 313, "Global buffer", 14, rot=-90)
+    s, g, px, py = 40, 8, 334, 200
+    for i in range(5):
+        for j in range(4):
+            on = (i + j) in (3, 4)
+            k.r(px + j * (s + g), py + i * (s + g) - 4, s, s, c["accent"] if on else c["card"],
+                c["accent"] if on else c["line"], rx=4)
+    for i in range(5):
+        k.arrow(322, py + i * (s + g) + 16, px - 3, py + i * (s + g) + 16, c["sub"], 1.6)
+    k.r(268, 448, 264, 34, c["card"], c["line"], rx=5)
+    k.t(400, 465, "On-chip NoC", 15)
+    k.t(400, 506, "dataflow · number formats", 15, c["sub"], 400)
+    k.arrow(202, 310, 248, 310)
+    k.arrow(248, 326, 202, 326)
+    # memory-centric group
+    k.raw(f'<rect x="590" y="96" width="240" height="430" rx="12" fill="none" stroke="{c["accent"]}" '
+          f'stroke-width="2" stroke-dasharray="7 6"/>')
+    k.t(710, 124, "Memory-centric", 20, c["accent"])
+    # DRAM + PIM
+    k.r(606, 146, 208, 158, c["card"], c["line"], rx=8)
+    k.t(620, 166, "DRAM", 16, anchor="start")
+    for i in range(4):
+        bx = 618 + i * 48
+        k.r(bx, 182, 40, 48, c["panel"], c["line"], rx=3)
+        k.r(bx, 236, 40, 52, c["warm"], rx=3)
+        k.t(bx + 20, 262, "PIM", 12, "#3b2a05" if c is THEMES["light"] else "#1a1203")
+    # SSD + ACC
+    k.r(606, 324, 208, 186, c["card"], c["line"], rx=8)
+    k.t(620, 344, "SSD", 16, anchor="start")
+    for i in range(4):
+        bx = 618 + i * 48
+        k.r(bx, 360, 40, 30, c["accent"], rx=3)
+        k.t(bx + 20, 375, "ACC", 12, "#ffffff")
+        for r_ in range(3):
+            k.r(bx + 3, 400 + r_ * 34, 34, 26, c["panel"], c["line"], rx=2)
+    k.arrow(552, 228, 604, 228)
+    k.arrow(552, 420, 604, 420)
+    k.t(400, 572, "compute moves to where the data lives", 17, c["sub"], 400)
+
+
+AREA_SCENES = [a_algorithm, a_circuits, a_architecture]
+
+
 def area(theme, idx):
     c = THEMES[theme]
-    key, title, draw, sub = PILLARS[idx]
+    key, title, _draw, sub = PILLARS[idx]
     k = K(c)
     W = H = 900
     k.r(0, 0, W, H, c["bg"], rx=0)
     k.r(40, 40, W - 80, 610, c["card"], c["line"], rx=14, sw=2)
-    s = 1.46
-    gx, gy = (W - DW * s) / 2, 40 + (610 - DH * s) / 2
-    k.raw(f'<g transform="translate({gx:.1f},{gy:.1f}) scale({s})">')
-    draw(k, 0, 0)
-    k.raw("</g>")
+    k.raw(f'<g transform="translate(0,{[32, 0, 34][idx]})">')
+    AREA_SCENES[idx](k)
+    k.raw('</g>')
     k.t(44, 688, f"0{idx + 1}", 30, c["accent"], anchor="start")
     k.l(96, 688, 156, 688, c["accent"], 3)
     k.t(40, 772, title, 90, anchor="start")
