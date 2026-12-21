@@ -1384,12 +1384,22 @@ function renderContact(site) {
     <div class="link-row">${links || '<span class="muted">-</span>'}</div>
   `;
 
+  // Join Us: lead / positions / areas / how to apply (all from data/site.json "recruiting")
+  const r = site.recruiting || {};
+  const list = (items) => `<ul class="bullets">${(items || []).map(it => `<li>${safeText(it)}</li>`).join("")}</ul>`;
+  const apply = r.apply || {};
+  const mail = `mailto:${safeText(site.contact.email)}${apply.subject ? `?subject=${encodeURIComponent(apply.subject)}` : ""}`;
   recruitCard.innerHTML = `
-    <div class="card-title">${safeText(site.recruiting.title || "Join Us")}</div>
-    <p class="muted">${safeText(site.recruiting.body || "")}</p>
-    <ul class="bullets">
-      ${(site.recruiting.items || []).map(it => `<li>${safeText(it)}</li>`).join("")}
-    </ul>
+    <div class="card-title">${safeText(r.title || "Join Us")}</div>
+    ${r.lead ? `<p class="muted">${safeText(r.lead)}</p>` : ""}
+    ${r.body ? `<p class="muted">${safeText(r.body)}</p>` : ""}
+    ${r.positions ? `<div class="recruit-head">Open positions</div>${list(r.positions)}` : ""}
+    ${r.areas ? `<div class="recruit-head">What you will work on</div>
+      <ul class="bullets recruit-areas">${r.areas.map(a => `<li><strong>${safeText(a.name)}</strong> · ${safeText(a.desc)}</li>`).join("")}</ul>` : ""}
+    ${r.items ? list(r.items) : ""}
+    ${apply.items ? `<div class="recruit-head">How to apply</div>
+      <p class="muted">${safeText(apply.text || "")}</p>${list(apply.items)}
+      ${apply.button ? `<a class="recruit-btn" href="${mail}">${safeText(apply.button)}</a>` : ""}` : ""}
   `;
 }
 

@@ -637,3 +637,10 @@ a.member-card-value:hover { color: var(--blue); }
 }
 /* 새 개요 그림은 자체 남색 배경이라 흰 테두리를 넣지 않음 */
 [data-theme="dark"] img.theme-img-dark { background: none; padding: 0; border-radius: 14px; }
+
+/* Contact > Join Us */
+.recruit-head { margin: 18px 0 6px; font-size: .8125rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--blue-dark); }
+.recruit-areas strong { color: var(--text); font-weight: 600; }
+#recruitCard a.recruit-btn { display: inline-flex; align-items: center; margin-top: 16px; padding: 11px 20px; border: 0; border-radius: 5px; background: #1e3a8a; color: #fff; font-size: .875rem; font-weight: 500; text-decoration: none; }
+#recruitCard a.recruit-btn:hover { background: #2563eb; color: #fff; }
+[data-theme="dark"] .recruit-head { color: #c9dbf5; }

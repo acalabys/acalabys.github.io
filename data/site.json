@@ -29,18 +29,45 @@
     "addressLines": ["Engineering Hall #3 - C628", "50 Yonsei-ro, Seodaemun-gu", "Seoul, South Korea"],
     "email": "seungkc@yonsei.ac.kr",
     "links": [
-      { "label": "GitHub", "href": "https://github.com/" },
-      { "label": "Google Scholar", "href": "#" }
+      { "label": "GitHub", "href": "https://github.com/acalabys" },
+      { "label": "Google Scholar", "href": "https://scholar.google.com/citations?user=695LLAUAAAAJ&hl=ko" }
     ]
   },
   "recruiting": {
     "title": "Join Us",
-    "body": "We welcome motivated students (MS/PhD/UG). Please email your CV and a brief statement of interest.",
-    "items": ["Areas: SoC/FPGA, AI accelerators, Software-hardware co-design", "Include: CV, transcript (optional), portfolio (optional)"]
+    "lead": "We are looking for students who want to make AI run fast and efficiently on real hardware, from algorithms down to silicon.",
+    "positions": [
+      "M.S., Ph.D., and integrated M.S.–Ph.D. students",
+      "Undergraduate research interns"
+    ],
+    "areas": [
+      {
+        "name": "Algorithm",
+        "desc": "Quantization and efficient AI serving for agentic AI, RAG, and physical AI"
+      },
+      {
+        "name": "Circuits",
+        "desc": "ASIC and FPGA design of AI processors, from RTL to silicon"
+      },
+      {
+        "name": "Architecture",
+        "desc": "Domain-specific accelerators and memory-centric systems"
+      }
+    ],
+    "apply": {
+      "text": "Email Prof. Seungkyu Choi with:",
+      "items": [
+        "CV",
+        "A brief statement of research interest",
+        "Transcript and portfolio (optional)"
+      ],
+      "button": "Email Prof. Choi",
+      "subject": "[ACA Lab] Application"
+    }
   },
   "footerLinks": [
     { "label": "Contact", "href": "contact.html" },
-    { "label": "GitHub", "href": "https://github.com/" }
+    { "label": "GitHub", "href": "https://github.com/acalabys" }
   ]
 }
 
