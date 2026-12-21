@@ -1,6 +1,23 @@
 [
   {
     "images": [
+      "assets/img/gallery/261111_iccad2026_1.jpg",
+      "assets/img/gallery/261111_iccad2026_2.jpg",
+      "assets/img/gallery/261111_iccad2026_3.jpg",
+      "assets/img/gallery/261111_iccad2026_4.jpg",
+      "assets/img/gallery/261111_iccad2026_5.jpg",
+      "assets/img/gallery/261111_iccad2026_6.jpg"
+    ],
+    "src": "assets/img/gallery/261111_iccad2026_1.jpg",
+    "thumb": "assets/img/gallery/261111_iccad2026_1.jpg",
+    "title": "ICCAD 2026",
+    "desc": "",
+    "date": "2026-11-11",
+    "category": "academic",
+    "tags": []
+  },
+  {
+    "images": [
       "assets/img/gallery/260901_lab_dinner_1.jpg",
       "assets/img/gallery/260901_lab_dinner_2.jpg"
     ],
