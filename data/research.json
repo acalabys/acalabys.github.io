@@ -7,7 +7,7 @@
     "link": "research.html#algorithm",
     "highlight": "Algorithm",
     "topics": [
-      "Efficient AI Serving"
+      "Quantization"
     ],
     "group": "Full-Stack Optimization",
     "name": "Low-bit LLM Quantization",
@@ -29,7 +29,7 @@
     "link": "research.html#algorithm",
     "highlight": "Algorithm",
     "topics": [
-      "Efficient AI Serving"
+      "Quantization"
     ],
     "group": "Full-Stack Optimization",
     "name": "KV Cache Compression for Long-Context LLMs",
@@ -80,7 +80,7 @@
     "link": "research.html#algorithm",
     "highlight": "Algorithm",
     "topics": [
-      "Efficient AI Serving"
+      "Quantization"
     ],
     "group": "Full-Stack Optimization",
     "name": "Low-bit Training for On-device AI",
