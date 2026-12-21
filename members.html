@@ -2,13 +2,85 @@
 <html lang="ko">
 <head>
   <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- 다크/라이트 테마를 화면이 그려지기 전에 적용 (깜빡임 방지) -->
+  <script>try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
   <title>Members | Algorithm, Circuits, Architecture Lab</title>
-  <!-- Members 페이지는 Students / Alumni 페이지로 나뉨. 예전 링크(#멤버 id 포함)는 Students로 이동 -->
-  <meta http-equiv="refresh" content="0; url=students.html" />
-  <link rel="canonical" href="https://acalabys.github.io/students.html" />
-  <script>location.replace("students.html" + location.hash);</script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20261221-1" />
+  <link rel="stylesheet" href="assets/css/refinement.css?v=20261221-1" />
+  <script defer src="assets/js/main.js?v=20261221-1"></script>
 </head>
-<body>
-  <p><a href="students.html">Students</a> · <a href="alumni.html">Alumni</a> · <a href="pi.html">Professor</a></p>
+<body data-page="members">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="header">
+    <div class="container nav">
+      <a class="brand" href="index.html" aria-label="홈">
+        <span class="brand-mark">
+          <img src="assets/img/acalab-logo-header.png" alt="ACA Lab logo" width="480" height="223">
+        </span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu">Menu</button>
+      <nav id="nav-menu" class="nav-menu" aria-label="주요 메뉴">
+        <a href="index.html">Home</a>
+        <a href="research.html">Research</a>
+        <div class="nav-dropdown">
+          <a class="active" href="members.html">Members</a>
+          <div class="nav-submenu">
+            <a href="pi.html">Professor</a>
+            <a class="active" aria-current="page" href="members.html">Students</a>
+            <a href="members.html#alumni">Alumni</a>
+          </div>
+        </div>
+        <a href="publications.html">Publications</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container page">
+    <div class="page-head">
+      <h1>Members</h1>
+    </div>
+
+    <div class="members-sections">
+      <section class="block">
+        <div class="block-head">
+          <h2>Ph.D. Students</h2>
+        </div>
+        <div class="member-grid" id="phdStudentGrid"></div>
+      </section>
+
+      <section class="block">
+        <div class="block-head">
+          <h2>M.S. Students</h2>
+        </div>
+        <div class="member-grid" id="msStudentGrid"></div>
+      </section>
+
+      <section class="block" id="alumni">
+        <div class="block-head">
+          <h2>Alumni</h2>
+        </div>
+        <ul id="alumniGrid" class="alumni-list"></ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="muted small">© <span id="year"></span> <span id="footerOrg"></span></div>
+      <div class="footer-links" id="footerLinks"></div>
+    </div>
+  </footer>
 </body>
 </html>
+
+
+
+
+
+
+
+

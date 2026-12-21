@@ -1534,6 +1534,9 @@ async function main() {
     ]);
     renderMembers(members);
     initMemberDetail(members, pubs);
+    // members.html#alumni 처럼 섹션 id로 들어오면, 그려진 뒤 그 섹션으로 이동
+    const sec = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (sec && !sec.dataset.member) sec.scrollIntoView();
   } else if (page === "research") {
     const research = await fetchJSON("data/research.json");
     renderResearchPage(research, site);
