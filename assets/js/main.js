@@ -1098,18 +1098,13 @@ function renderMembers(members) {
     (members.alumni || []).forEach((m) => {
       const li = document.createElement("li");
       li.className = "alumni-item";
-      li.dataset.member = memberSlug(m);
 
       const top = document.createElement("div");
       top.className = "alumni-top";
   
       const name = document.createElement("div");
       name.className = "alumni-name";
-      const nameLink = document.createElement("a");
-      nameLink.className = "member-name-link";
-      nameLink.href = memberDetailHref(m);
-      nameLink.textContent = m.name || "";
-      name.appendChild(nameLink);
+      name.textContent = m.name || ""; // 알럼나이는 상세 정보 없이 이름과 졸업 정보만
   
       const meta = document.createElement("div");
       meta.className = "alumni-meta muted";

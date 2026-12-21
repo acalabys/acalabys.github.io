@@ -7,9 +7,9 @@
   <script>try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
   <title>Members | Algorithm, Circuits, Architecture Lab</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link rel="stylesheet" href="assets/css/style.css?v=20261221-2" />
-  <link rel="stylesheet" href="assets/css/refinement.css?v=20261221-2" />
-  <script defer src="assets/js/main.js?v=20261221-2"></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=20261221-3" />
+  <link rel="stylesheet" href="assets/css/refinement.css?v=20261221-3" />
+  <script defer src="assets/js/main.js?v=20261221-3"></script>
 </head>
 <body data-page="members">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -24,14 +24,7 @@
       <nav id="nav-menu" class="nav-menu" aria-label="주요 메뉴">
         <a href="index.html">Home</a>
         <a href="research.html">Research</a>
-        <div class="nav-dropdown">
-          <a class="active" href="members.html">Members</a>
-          <div class="nav-submenu">
-            <a href="pi.html">Professor</a>
-            <a class="active" aria-current="page" href="members.html">Students</a>
-            <a href="members.html#alumni">Alumni</a>
-          </div>
-        </div>
+        <a class="active" aria-current="page" href="members.html">Members</a>
         <a href="publications.html">Publications</a>
         <a href="gallery.html">Gallery</a>
         <a href="contact.html">Contact</a>
@@ -45,6 +38,13 @@
     </div>
 
     <div class="members-sections">
+      <section class="block">
+        <div class="block-head">
+          <h2>PI</h2>
+        </div>
+        <div class="member-grid" id="piGrid"></div>
+      </section>
+
       <section class="block">
         <div class="block-head">
           <h2>Ph.D. Students</h2>
