@@ -1,6 +1,20 @@
 [
   {
     "images": [
+      "assets/img/gallery/260825_graduation_1.jpg",
+      "assets/img/gallery/260825_graduation_2.jpg",
+      "assets/img/gallery/260825_graduation_3.jpg"
+    ],
+    "src": "assets/img/gallery/260825_graduation_1.jpg",
+    "thumb": "assets/img/gallery/260825_graduation_1.jpg",
+    "title": "Graduation Ceremony",
+    "desc": "",
+    "date": "2026-08-25",
+    "category": "activity",
+    "tags": []
+  },
+  {
+    "images": [
       "assets/img/gallery/260805_islped2026_1.jpeg",
       "assets/img/gallery/260805_islped2026_2.jpeg",
       "assets/img/gallery/260805_islped2026_3.jpeg"
