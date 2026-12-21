@@ -7,7 +7,7 @@
     "link": "research.html#algorithm",
     "highlight": "Algorithm",
     "topics": [
-      "Quantization"
+      "Efficient AI Serving"
     ],
     "group": "Full-Stack Optimization",
     "name": "Low-bit LLM Quantization",
@@ -29,7 +29,7 @@
     "link": "research.html#algorithm",
     "highlight": "Algorithm",
     "topics": [
-      "Quantization"
+      "Efficient AI Serving"
     ],
     "group": "Full-Stack Optimization",
     "name": "KV Cache Compression for Long-Context LLMs",
@@ -52,7 +52,7 @@
     "link": "research.html#algorithm",
     "highlight": "Algorithm",
     "topics": [
-      "RAG",
+      "Efficient AI Serving",
       "ASIC",
       "Memory-Centric"
     ],
@@ -80,7 +80,7 @@
     "link": "research.html#algorithm",
     "highlight": "Algorithm",
     "topics": [
-      "Quantization"
+      "Efficient AI Serving"
     ],
     "group": "Full-Stack Optimization",
     "name": "Low-bit Training for On-device AI",
@@ -206,7 +206,7 @@
     "highlight": "Architecture",
     "topics": [
       "Memory-Centric",
-      "RAG"
+      "Efficient AI Serving"
     ],
     "group": "Domain-Specific Accelerator",
     "name": "Billion-Scale Vector Search with In-Storage Computing",
