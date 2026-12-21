@@ -191,10 +191,10 @@ def d_circuits(k, x0, y0):
     k.t(sx + (cw - (sx - cx)) / 2, cy + pw + 4, "SRAM", 16, rot=-90)
     by_ = cy + 2 * pw + 32
     bot = dy + S + 40 - 22
-    k.r(cx, by_, cw * 0.46, bot - by_, c["panel"], c["line"], rx=3)
-    k.t(cx + cw * 0.23, (by_ + bot) / 2, "CTRL", 15)
-    k.r(cx + cw * 0.5, by_, cw * 0.5, bot - by_, c["panel"], c["line"], rx=3)
-    k.t(cx + cw * 0.75, (by_ + bot) / 2, "NoC · I/O", 15)
+    k.r(cx, by_, cw * 0.38, bot - by_, c["panel"], c["line"], rx=3)
+    k.t(cx + cw * 0.19, (by_ + bot) / 2, "CTRL", 15)
+    k.r(cx + cw * 0.42, by_, cw * 0.58, bot - by_, c["panel"], c["line"], rx=3)
+    k.t(cx + cw * 0.71, (by_ + bot) / 2, "Interconnect · I/O", 14)
 
     # FPGA fabric
     x2, w2 = x0 + w1 + 16, DW - w1 - 16
@@ -242,7 +242,7 @@ def d_architecture(k, x0, y0):
     for i in range(4):
         k.arrow(x0 + 68, py + i * (s + g) + s / 2, px - 4, py + i * (s + g) + s / 2, c["sub"], 1.8)
     k.r(x0 + 14, y0 + 300, w1 - 28, 32, c["card"], c["line"], rx=5)
-    k.t(x0 + w1 / 2, y0 + 316, "On-chip NoC", 16)
+    k.t(x0 + w1 / 2, y0 + 316, "On-chip Interconnect", 16)
     for j in range(4):
         xx = px + j * (s + g) + s / 2
         k.l(xx, py + 4 * (s + g) - g, xx, y0 + 300, c["line"], 1.8)
