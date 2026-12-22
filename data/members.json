@@ -93,10 +93,11 @@
     {
       "name": "Soomin Nam",
       "role": "M.S./Ph.D. Integrated",
-      "bio": "• Topic: \nLLM acceleration, Temp",
       "email": "sarahsmnam@yonsei.ac.kr",
       "photo": "assets/img/members/smnam.jpg",
-      "links": []
+      "links": [],
+      "interests": ["LLM acceleration", "KV cache optimization"],
+      "cardInterests": ["LLM acceleration", "KV cache optimization"]
     }
   ],
   "alumni": [
