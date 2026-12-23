@@ -135,6 +135,18 @@
   },
   {
     "year": 2025,
+    "date": "2025-06",
+    "region": "domestic",
+    "type": "conference",
+    "title": "Low-Precision Hardware Accelerator for HNSW-Based Approximate Nearest Neighbor Search",
+    "authors": "Junyoung Park, Soomin Lee, Somin Jeon and Seungkyu Choi",
+    "venueDisplay": "Summer Annual Conference of the Institute of Electronics and Information Engineers (IEIE)",
+    "pages": "1904–1908",
+    "marks": [],
+    "links": []
+  },
+  {
+    "year": 2025,
     "date": "2025-7",
     "region": "international",
     "type": "journal",
