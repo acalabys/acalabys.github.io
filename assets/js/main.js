@@ -1103,7 +1103,7 @@ function renderMembers(members) {
     (members.pi || []).forEach((m) => piGrid.appendChild(renderCard(m, "pi")));
   }
 
-  // role 예: "Ph.D. Candidate", "M.S. Candidate", "M.S.-Ph.D. Integrated"
+  // role 예: "Ph.D. Student", "M.S. Student", "M.S./Ph.D. Integrated"
   // Ph.D가 들어가면(Integrated 포함) Ph.D. 섹션, 아니면 M.S. 섹션
   const isPhdStudent = (m) => /ph\.?\s*d/i.test(m.role || "");
   const isMsStudent = (m) =>
