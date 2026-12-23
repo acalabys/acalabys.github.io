@@ -147,6 +147,17 @@
   },
   {
     "year": 2025,
+    "date": "2025-06",
+    "region": "domestic",
+    "type": "conference",
+    "title": "Data-aware Sparsity for ViT: Efficient Algorithm-HW Co-design With Windowed Attention",
+    "authors": "Yeonsik Park, Myeongjin Kim, Minje Park and Seungkyu Choi",
+    "venueDisplay": "Summer Annual Conference of the Institute of Electronics and Information Engineers (IEIE)",
+    "marks": [],
+    "links": []
+  },
+  {
+    "year": 2025,
     "date": "2025-7",
     "region": "international",
     "type": "journal",
