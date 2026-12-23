@@ -1,6 +1,19 @@
 [
   {
     "images": [
+      "assets/img/gallery/261127_ieie_fall2026_1.jpg",
+      "assets/img/gallery/261127_ieie_fall2026_2.jpg"
+    ],
+    "src": "assets/img/gallery/261127_ieie_fall2026_1.jpg",
+    "thumb": "assets/img/gallery/261127_ieie_fall2026_1.jpg",
+    "title": "IEIE Fall Conference 2026",
+    "desc": "",
+    "date": "2026-11-27",
+    "category": "academic",
+    "tags": []
+  },
+  {
+    "images": [
       "assets/img/gallery/250219_graduation_1.jpg"
     ],
     "src": "assets/img/gallery/250219_graduation_1.jpg",

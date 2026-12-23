@@ -539,6 +539,7 @@ const MARK_LABEL = {
   "scie": "SCIE",
   "best-paper-award": "Best Paper Award",
   "outstanding-student-paper-award": "Outstanding Student Paper Award",
+  "outstanding-paper-award": "Outstanding Paper Award",
   "oral": "Oral"
 };
 
