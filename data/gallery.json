@@ -1,6 +1,18 @@
 [
   {
     "images": [
+      "assets/img/gallery/250219_graduation_1.jpg"
+    ],
+    "src": "assets/img/gallery/250219_graduation_1.jpg",
+    "thumb": "assets/img/gallery/250219_graduation_1.jpg",
+    "title": "Graduation Ceremony",
+    "desc": "",
+    "date": "2025-02-19",
+    "category": "activity",
+    "tags": []
+  },
+  {
+    "images": [
       "assets/img/gallery/260819_graduation_1.jpg"
     ],
     "src": "assets/img/gallery/260819_graduation_1.jpg",
