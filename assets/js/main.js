@@ -1051,7 +1051,11 @@ function renderMembers(members) {
         cardSection(CARD_ICONS.interests, "Research Interests", p);
       }
       if (m.email) {
-        const a = el("a", "", safeText(m.email));
+        // 이메일은 "아이디" / "@도메인" 덩어리로만 줄바꿈 (주소 중간에서 끊기지 않게)
+        const at = String(m.email).indexOf("@");
+        const a = el("a", "member-email-link", at > 0
+          ? `<span>${safeText(m.email.slice(0, at))}</span><wbr><span>${safeText(m.email.slice(at))}</span>`
+          : safeText(m.email));
         a.href = `mailto:${m.email}`;
         cardSection(CARD_ICONS.contact, "Contact", a);
       }

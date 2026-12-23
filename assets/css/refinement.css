@@ -653,3 +653,7 @@ a.member-card-value:hover { color: var(--blue); }
 
 /* Home hero: 학교 이름 (ACA Lab 아래 작고 연하게) */
 .hero-title-univ { display: block; margin-top: 4px; font-size: 1rem; font-weight: 400; line-height: 1.4; letter-spacing: .04em; color: #c7d4f2; opacity: .9; }
+
+/* Members: 이메일은 아이디 / @도메인 단위로만 줄바꿈 */
+.member-card-value.member-email-link { overflow-wrap: normal; }
+.member-email-link span { white-space: nowrap; }
