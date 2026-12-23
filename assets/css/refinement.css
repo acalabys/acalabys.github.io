@@ -644,3 +644,9 @@ a.member-card-value:hover { color: var(--blue); }
 #recruitCard a.recruit-btn { display: inline-flex; align-items: center; margin-top: 16px; padding: 11px 20px; border: 0; border-radius: 5px; background: #1e3a8a; color: #fff; font-size: .875rem; font-weight: 500; text-decoration: none; }
 #recruitCard a.recruit-btn:hover { background: #2563eb; color: #fff; }
 [data-theme="dark"] .recruit-head { color: #c9dbf5; }
+
+/* Home > News: More news 버튼 */
+.news-more { display: block; margin: 18px auto 0; padding: 10px 22px; border: 1px solid #9cb0c9; border-radius: 6px; background: transparent; color: #1e3a8a; font: inherit; font-size: .875rem; font-weight: 500; cursor: pointer; }
+.news-more:hover { border-color: #1e3a8a; background: #1e3a8a; color: #fff; }
+[data-theme="dark"] .news-more { border-color: #4a6a99; color: #c9dbf5; }
+[data-theme="dark"] .news-more:hover { background: #2563eb; border-color: #2563eb; color: #fff; }

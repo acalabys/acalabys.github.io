@@ -400,7 +400,8 @@ function renderNews(news) {
   if (!list) return;
 
   list.innerHTML = "";
-  news.slice(0, 10).forEach((n) => {
+  const SHOW = 10; // 처음엔 최근 10개만, 나머지는 "More news"로 펼침
+  news.forEach((n, idx) => {
     const card = el("article", "card glass news-card");
 
     // desc 안에 포함된 날짜([YYYY-MM-DD])를 분리해서 날짜/내용을 독립적으로 사용
@@ -441,8 +442,26 @@ function renderNews(news) {
       a.href = n.link.href;
       card.appendChild(a);
     }
+    if (idx >= SHOW) { card.classList.add("news-extra"); card.hidden = true; }
     list.appendChild(card);
   });
+
+  // "More news" / "Show less" 토글
+  document.getElementById("newsMore")?.remove();
+  if (news.length > SHOW) {
+    const btn = el("button", "news-more", `More news (${news.length - SHOW})`);
+    btn.type = "button";
+    btn.id = "newsMore";
+    btn.setAttribute("aria-expanded", "false");
+    btn.addEventListener("click", () => {
+      const open = btn.getAttribute("aria-expanded") !== "true";
+      list.querySelectorAll(".news-extra").forEach(c => { c.hidden = !open; });
+      btn.setAttribute("aria-expanded", String(open));
+      btn.textContent = open ? "Show less" : `More news (${news.length - SHOW})`;
+      if (!open) list.scrollIntoView({ block: "start" });
+    });
+    list.after(btn);
+  }
 }
 
 function renderResearch(research) {
