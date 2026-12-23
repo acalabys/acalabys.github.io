@@ -32,10 +32,14 @@
     {
       "name": "Yeonsik Park",
       "role": "Ph.D. Student",
-      "bio": "• Topic: \nLLM acceleration and quantization, Temp",
       "email": "howoldpark@yonsei.ac.kr",
       "photo": "assets/img/members/yspark.jpg",
-      "links": []
+      "links": [],
+      "interests": ["LLM quantization", "Efficient AI system"],
+      "cardInterests": ["LLM quantization", "Efficient AI system"],
+      "github": "https://github.com/yeonsik710",
+      "linkedin": "https://www.linkedin.com/in/yeonsik-park-865676342/",
+      "scholar": "https://scholar.google.com/citations?user=11AyG6UAAAAJ"
     },
     {
       "name": "Hyeonseong Kim",
