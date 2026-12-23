@@ -650,3 +650,6 @@ a.member-card-value:hover { color: var(--blue); }
 .news-more:hover { border-color: #1e3a8a; background: #1e3a8a; color: #fff; }
 [data-theme="dark"] .news-more { border-color: #4a6a99; color: #c9dbf5; }
 [data-theme="dark"] .news-more:hover { background: #2563eb; border-color: #2563eb; color: #fff; }
+
+/* Home hero: 학교 이름 (ACA Lab 아래 작고 연하게) */
+.hero-title-univ { display: block; margin-top: 4px; font-size: 1rem; font-weight: 400; line-height: 1.4; letter-spacing: .04em; color: #c7d4f2; opacity: .9; }
