@@ -652,7 +652,10 @@ function renderPublications(itemsRaw) {
     const q = (state.q || "").trim().toLowerCase();
 
     const filtered = items.filter(p => {
-      const matchType = !state.type || p.type === state.type;
+      // All: 전부 / Conference·Journal: 국제 논문 / Domestic: 국내 논문(종류 무관)
+      const isDomestic = p.region === "domestic";
+      const matchType = !state.type
+        || (state.type === "domestic" ? isDomestic : (!isDomestic && p.type === state.type));
 
       const hay = [
         p.title, p.authors, p.venueDisplay, p.venue, p.detail,
@@ -677,7 +680,9 @@ function renderPublications(itemsRaw) {
     if (byYear.size === 0) {
       const empty = document.createElement("div");
       empty.className = "card";
-      empty.innerHTML = `<div class="card-title">No results</div><p class="muted">필터/검색 조건을 바꿔보세요.</p>`;
+      empty.innerHTML = state.type === "domestic" && !state.q
+        ? `<div class="card-title">Coming soon</div><p class="muted">Domestic publications will be listed here.</p>`
+        : `<div class="card-title">No results</div><p class="muted">필터/검색 조건을 바꿔보세요.</p>`;
       container.appendChild(empty);
       return;
     }
