@@ -571,6 +571,7 @@ function buildPubItem(p, highlightNames) {
     if (p.earlyAccess) bits.push("early access");
     if (bits.length) metaPart = ", " + bits.join(", ");
   }
+  else if (p.pages) metaPart = `, pp. ${p.pages}`; // 학술대회 논문은 페이지만
   where.innerHTML = `<b>${venuePart}</b><span class="pub-where-meta">${safeText(metaPart)}</span>`;
 
   // marks (venue 아래 줄에)

@@ -123,6 +123,18 @@
   },
   {
     "year": 2025,
+    "date": "2025-11",
+    "region": "domestic",
+    "type": "conference",
+    "title": "Accelerating Graph-based Vector Similarity Search via Bit-Partitioned Quantization Scheme",
+    "authors": "Seongjoon Cho, Junyoung Park and Seungkyu Choi",
+    "venueDisplay": "Fall Annual Conference of the Institute of Electronics and Information Engineers (IEIE)",
+    "pages": "1691–1695",
+    "marks": [],
+    "links": [{ "label": "Paper", "href": "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12551358" }]
+  },
+  {
+    "year": 2025,
     "date": "2025-7",
     "region": "international",
     "type": "journal",
