@@ -621,7 +621,7 @@ a.member-card-value:hover { color: var(--blue); }
 [data-theme="dark"] .mark-cs { background: #1c2636; border-color: #354357; color: #c3ccd8; }
 [data-theme="dark"] .mark-scie-q1 { background: #15321f; border-color: #2f6b44; color: #a6e3b8; }
 [data-theme="dark"] .mark-major { background: #3a2a12; border-color: #7a5a25; color: #f5cf8e; }
-[data-theme="dark"] .mark-best-paper-award { background: #3f1616; border-color: #b33a3a; color: #ffb4b4; }
+[data-theme="dark"] .mark-best-paper-award, [data-theme="dark"] .mark-outstanding-student-paper-award { background: #3f1616; border-color: #b33a3a; color: #ffb4b4; }
 
 /* 해/달 전환 버튼 (main.js가 헤더에 추가) */
 .nav-menu { margin-left: auto; }
