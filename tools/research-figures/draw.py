@@ -241,43 +241,39 @@ def fpga_floorplan(k, x2, y0, w2):
 
 
 def fpga_board(k, x2, y0, w2):
-    """Flat FPGA development board: FPGA chip, DDR memory, connectors, LEDs and pin headers."""
+    """FPGA prototype parts, drawn large without the board outline: FPGA chip, DDR memory, LEDs/buttons, pin header."""
     c = k.c
-    W_, H_ = 152, 268
-    bx, by = x2 + (w2 - W_) / 2, y0 + 56
-    k.r(bx, by, W_, H_, c["card"], c["ink"], rx=10, sw=2.5)
-    for (hx, hy) in [(bx + 12, by + 12), (bx + W_ - 12, by + 12), (bx + 12, by + H_ - 12), (bx + W_ - 12, by + H_ - 12)]:
-        k.circ(hx, hy, 4.5, c["panel"], c["line"], 1.5)
-    # connectors on top edge
-    k.r(bx + 28, by - 6, 30, 22, c["sub"], rx=2)
-    k.r(bx + 70, by - 6, 26, 18, c["sub"], rx=2)
-    k.r(bx + 106, by - 4, 18, 14, c["sub"], rx=2)
+    cx = x2 + w2 / 2
     # FPGA chip
-    S = 74
-    fx, fy = bx + (W_ - S) / 2, by + 62
-    for i in range(6):
-        p_ = fx + 10 + i * (S - 20) / 5
-        q_ = fy + 10 + i * (S - 20) / 5
-        k.l(p_, fy - 6, p_, fy, c["sub"], 2)
-        k.l(p_, fy + S, p_, fy + S + 6, c["sub"], 2)
-        k.l(fx - 6, q_, fx, q_, c["sub"], 2)
-        k.l(fx + S, q_, fx + S + 6, q_, c["sub"], 2)
-    k.r(fx, fy, S, S, c["accent"], rx=6)
-    k.t(fx + S / 2, fy + S / 2 + 1, "FPGA", 16, "#ffffff")
+    S = 108
+    fx, fy = cx - S / 2, y0 + 70
+    for i in range(7):
+        p_ = fx + 12 + i * (S - 24) / 6
+        q_ = fy + 12 + i * (S - 24) / 6
+        k.l(p_, fy - 9, p_, fy, c["sub"], 2.4)
+        k.l(p_, fy + S, p_, fy + S + 9, c["sub"], 2.4)
+        k.l(fx - 9, q_, fx, q_, c["sub"], 2.4)
+        k.l(fx + S, q_, fx + S + 9, q_, c["sub"], 2.4)
+    k.r(fx, fy, S, S, c["accent"], rx=8)
+    k.t(cx, fy + S / 2 + 1, "FPGA", 21, "#ffffff")
     # DDR chips
+    dw, dg = 72, 10
     for i in range(2):
-        k.r(bx + 22 + i * 58, by + 164, 50, 24, "#1f2937", c["line"], rx=3, sw=1.5)
-        k.t(bx + 47 + i * 58, by + 176.5, "DDR", 11, "#ffffff")
+        x = cx - dw - dg / 2 + i * (dw + dg)
+        k.r(x, y0 + 210, dw, 32, "#1f2937", c["line"], rx=4, sw=1.5)
+        k.t(x + dw / 2, y0 + 226.5, "DDR", 14, "#ffffff")
     # LEDs + buttons
     for i in range(4):
-        k.circ(bx + 34 + i * 14, by + 210, 4, c["warm"] if i % 2 == 0 else c["a2"])
+        k.circ(cx - 66 + i * 20, y0 + 268, 5.5, c["warm"] if i % 2 == 0 else c["a2"])
     for i in range(2):
-        k.r(bx + 100 + i * 18, by + 203, 12, 12, c["panel"], c["line"], rx=2, sw=1.5)
+        k.r(cx + 30 + i * 22, y0 + 259, 17, 17, c["panel"], c["line"], rx=3, sw=1.6)
     # pin header
-    for i in range(10):
+    n, sp = 11, 14
+    hx = cx - (n - 1) * sp / 2
+    for i in range(n):
         for r_ in range(2):
-            k.r(bx + 26 + i * 10.4, by + 232 + r_ * 10, 6, 6, c["sub"], rx=1)
-    k.t(x2 + w2 / 2, y0 + DH - 22, "FPGA prototype board", 13, c["sub"], 400)
+            k.r(hx + i * sp - 4, y0 + 296 + r_ * 14, 8, 8, c["sub"], rx=1.5)
+    k.t(cx, y0 + DH - 22, "FPGA prototype board", 13, c["sub"], 400)
 
 
 # --------------------------------------------------------------------------- Architecture
