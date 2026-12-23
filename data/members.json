@@ -15,7 +15,7 @@
   "students": [
     {
       "name": "Junyoung Park",
-      "role": "M.S. Candidate",
+      "role": "M.S. Student",
       "bio": "• Topic: \nAI accelerator design, RAG systems",
       "email": "pjy991207@khu.ac.kr",
       "photo": "assets/img/members/jypark.jpg",
@@ -23,7 +23,7 @@
     },
     {
       "name": "Jiyun Han",
-      "role": "M.S. Candidate",
+      "role": "M.S. Student",
       "bio": "• Topic: \nLLM acceleration, KV cache optimization",
       "email": "hjy0013@khu.ac.kr",
       "photo": "assets/img/members/jyhan.jpg",
@@ -39,7 +39,7 @@
     },
     {
       "name": "Hyeonseong Kim",
-      "role": "M.S. Candidate",
+      "role": "M.S. Student",
       "email": "hsyoun2222@khu.ac.kr",
       "photo": "assets/img/members/hskim.jpg",
       "aliases": ["Hyeonsung Kim"],
@@ -50,7 +50,7 @@
     },
     {
       "name": "Myeongjin Kim",
-      "role": "M.S. Candidate",
+      "role": "M.S. Student",
       "email": "kimj@khu.ac.kr",
       "photo": "assets/img/members/mjkim.jpg",
       "links": [],
@@ -60,7 +60,7 @@
     },
     {
       "name": "Bugun Hwang",
-      "role": "M.S. Candidate",
+      "role": "M.S. Student",
       "bio": "• Topic: \nAI accelerator design, KAN acceleration",
       "email": "qnrjs1122@yonsei.ac.kr",
       "photo": "assets/img/members/bghwang.jpg",
@@ -68,7 +68,7 @@
     },
     {
       "name": "Wonwoo Lee",
-      "role": "M.S. Candidate",
+      "role": "M.S. Student",
       "bio": "• Topic: \nSW-HW Co-design, On-device AI",
       "email": "wonwoo39@yonsei.ac.kr",
       "photo": "assets/img/members/wwlee.jpg",
@@ -76,7 +76,7 @@
     },
     {
       "name": "Sanghun Kang",
-      "role": "M.S. Candidate",
+      "role": "M.S. Student",
       "bio": "• Topic: \nLLM acceleration, SW-HW Co-design",
       "email": "sanghun2025@yonsei.ac.kr",
       "photo": "assets/img/members/shkang.jpg",
@@ -84,7 +84,7 @@
     },
     {
       "name": "Jungi Kim",
-      "role": "M.S. Candidate",
+      "role": "M.S. Student",
       "bio": "• Topic: \nSW-HW Co-design, Memory-Centric Architecture",
       "email": "rlawnsrl6@yonsei.ac.kr",
       "photo": "assets/img/members/jgkim.jpg",
