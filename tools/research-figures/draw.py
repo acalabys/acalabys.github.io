@@ -196,28 +196,88 @@ def d_circuits(k, x0, y0):
     k.r(cx + cw * 0.42, by_, cw * 0.58, bot - by_, c["panel"], c["line"], rx=3)
     k.t(cx + cw * 0.71, (by_ + bot) / 2, "Interconnect · I/O", 14)
 
-    # FPGA fabric
+    # FPGA
     x2, w2 = x0 + w1 + 16, DW - w1 - 16
     k.panel(x2, y0, w2, DH, "FPGA")
-    cols, rows, s, gap = 4, 6, 26, 12
-    fx = x2 + (w2 - (cols * s + (cols - 1) * gap)) / 2
-    fy = y0 + 66
-    mapped = {(1, 1), (1, 2), (2, 1), (2, 2), (3, 1), (3, 2), (4, 2)}
-    for i in range(rows + 1):  # routing channels
-        yy = fy - gap / 2 + i * (s + gap)
-        k.l(fx - 6, yy, fx + cols * (s + gap) - gap + 6, yy, c["line"], 1.5)
-    for j in range(cols + 1):
-        xx = fx - gap / 2 + j * (s + gap)
-        k.l(xx, fy - 6, xx, fy + rows * (s + gap) - gap + 6, c["line"], 1.5)
-    for i in range(rows + 1):
-        for j in range(cols + 1):
-            k.r(fx - gap / 2 + j * (s + gap) - 3, fy - gap / 2 + i * (s + gap) - 3, 6, 6, c["sub"], rx=1)
-    for i in range(rows):
-        for j in range(cols):
-            on = (i, j) in mapped
-            k.r(fx + j * (s + gap), fy + i * (s + gap), s, s, c["accent"] if on else c["card"],
-                c["accent"] if on else c["line"], rx=3)
-    k.t(x2 + w2 / 2, y0 + DH - 22, "accelerator on fabric", 14, c["sub"], 400)
+    {"floorplan": fpga_floorplan, "board": fpga_board}[FPGA_STYLE](k, x2, y0, w2)
+
+
+FPGA_STYLE = os.environ.get("FPGA_STYLE", "board")
+
+
+def fpga_floorplan(k, x2, y0, w2):
+    """FPGA die floorplan: I/O banks on the sides, columns of CLB / BRAM / DSP, an accelerator mapped on it."""
+    c = k.c
+    W_, H_ = 150, 262
+    dx, dy = x2 + (w2 - W_) / 2, y0 + 58
+    k.r(dx, dy, W_, H_, c["card"], c["ink"], rx=4, sw=2.5)
+    for i in range(12):  # I/O banks
+        py = dy + 14 + i * (H_ - 28) / 11
+        k.r(dx + 5, py - 4, 8, 8, c["warm"], rx=1)
+        k.r(dx + W_ - 13, py - 4, 8, 8, c["warm"], rx=1)
+    cols = ["clb", "bram", "clb", "dsp", "clb"]
+    cx0, cw, gap = dx + 20, 18, 4.5
+    mapped = {(1, 2), (1, 3), (2, 2), (2, 3), (3, 2), (3, 3), (1, 4), (2, 4)}
+    for j, kind in enumerate(cols):
+        x = cx0 + j * (cw + gap)
+        if kind == "clb":
+            for i in range(10):
+                on = (i // 2, j) in mapped and i >= 2 and i < 8
+                k.r(x, dy + 16 + i * 23.5, cw, 19, c["accent"] if on else c["panel"], None if on else c["line"], rx=2, sw=1)
+        elif kind == "bram":
+            for i in range(5):
+                on = 1 <= i <= 3
+                k.r(x, dy + 16 + i * 47, cw, 43, c["a2"] if on else c["a3"], rx=2)
+        else:  # dsp
+            for i in range(5):
+                on = 1 <= i <= 3
+                k.r(x, dy + 16 + i * 47, cw, 43, c["accent"] if on else c["warm_soft"], rx=2)
+    # legend
+    ly = y0 + DH - 30
+    for i, (lab, col) in enumerate([("CLB", c["panel"]), ("BRAM", c["a3"]), ("DSP", c["warm_soft"])]):
+        lx = x2 + 14 + i * 56
+        k.r(lx, ly - 6, 12, 12, col, c["line"], rx=2, sw=1)
+        k.t(lx + 16, ly + 1, lab, 12, c["sub"], 500, anchor="start")
+
+
+def fpga_board(k, x2, y0, w2):
+    """Flat FPGA development board: FPGA chip, DDR memory, connectors, LEDs and pin headers."""
+    c = k.c
+    W_, H_ = 152, 268
+    bx, by = x2 + (w2 - W_) / 2, y0 + 56
+    k.r(bx, by, W_, H_, c["card"], c["ink"], rx=10, sw=2.5)
+    for (hx, hy) in [(bx + 12, by + 12), (bx + W_ - 12, by + 12), (bx + 12, by + H_ - 12), (bx + W_ - 12, by + H_ - 12)]:
+        k.circ(hx, hy, 4.5, c["panel"], c["line"], 1.5)
+    # connectors on top edge
+    k.r(bx + 28, by - 6, 30, 22, c["sub"], rx=2)
+    k.r(bx + 70, by - 6, 26, 18, c["sub"], rx=2)
+    k.r(bx + 106, by - 4, 18, 14, c["sub"], rx=2)
+    # FPGA chip
+    S = 74
+    fx, fy = bx + (W_ - S) / 2, by + 62
+    for i in range(6):
+        p_ = fx + 10 + i * (S - 20) / 5
+        q_ = fy + 10 + i * (S - 20) / 5
+        k.l(p_, fy - 6, p_, fy, c["sub"], 2)
+        k.l(p_, fy + S, p_, fy + S + 6, c["sub"], 2)
+        k.l(fx - 6, q_, fx, q_, c["sub"], 2)
+        k.l(fx + S, q_, fx + S + 6, q_, c["sub"], 2)
+    k.r(fx, fy, S, S, c["accent"], rx=6)
+    k.t(fx + S / 2, fy + S / 2 + 1, "FPGA", 16, "#ffffff")
+    # DDR chips
+    for i in range(2):
+        k.r(bx + 22 + i * 58, by + 164, 50, 24, "#1f2937", c["line"], rx=3, sw=1.5)
+        k.t(bx + 47 + i * 58, by + 176.5, "DDR", 11, "#ffffff")
+    # LEDs + buttons
+    for i in range(4):
+        k.circ(bx + 34 + i * 14, by + 210, 4, c["warm"] if i % 2 == 0 else c["a2"])
+    for i in range(2):
+        k.r(bx + 100 + i * 18, by + 203, 12, 12, c["panel"], c["line"], rx=2, sw=1.5)
+    # pin header
+    for i in range(10):
+        for r_ in range(2):
+            k.r(bx + 26 + i * 10.4, by + 232 + r_ * 10, 6, 6, c["sub"], rx=1)
+    k.t(x2 + w2 / 2, y0 + DH - 22, "FPGA prototype board", 13, c["sub"], 400)
 
 
 # --------------------------------------------------------------------------- Architecture
