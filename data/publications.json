@@ -40,7 +40,7 @@
     "region": "domestic",
     "type": "conference",
     "title": "FPGA Implementation of a Mixed-Precision Accelerator for Efficient Quantized Model Inference",
-    "authors": "Sanghun Kang and Hyeonseong Kim",
+    "authors": "Sanghun Kang, Hyeonseong Kim and Seungkyu Choi",
     "venueDisplay": "Fall Annual Conference of the Institute of Electronics and Information Engineers (IEIE)",
     "marks": [],
     "links": []
