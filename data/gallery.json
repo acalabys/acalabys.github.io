@@ -1,6 +1,18 @@
 [
   {
     "images": [
+      "assets/img/gallery/260819_graduation_1.jpg"
+    ],
+    "src": "assets/img/gallery/260819_graduation_1.jpg",
+    "thumb": "assets/img/gallery/260819_graduation_1.jpg",
+    "title": "Graduation Ceremony",
+    "desc": "",
+    "date": "2026-08-19",
+    "category": "activity",
+    "tags": []
+  },
+  {
+    "images": [
       "assets/img/gallery/261111_iccad2026_1.jpg",
       "assets/img/gallery/261111_iccad2026_2.jpg",
       "assets/img/gallery/261111_iccad2026_3.jpg",
